@@ -8,7 +8,8 @@ import sys
 import zlib
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
-SCENE_SRC_DIR = "/storage/emulated/0/flower3D"
+_REPO_SCENE_SRC = os.path.join(PROJECT_DIR, "scene-src")
+SCENE_SRC_DIR = _REPO_SCENE_SRC if os.path.isdir(_REPO_SCENE_SRC) else "/storage/emulated/0/flower3D"
 ASSETS_SCENE_DIR = os.path.join(PROJECT_DIR, "app", "src", "main", "assets", "scene")
 DIST_DIR = os.path.join(PROJECT_DIR, "dist")
 GRADLE_BIN = "/data/user/0/com.agy/files/gradle-8.11.1/bin/gradle"
@@ -474,6 +475,8 @@ def main():
         task = "assembleDebug" if build_mode == "debug" else "assembleRelease"
 
     sync_and_pack_binary_assets()
+    if "--assets-only" in sys.argv:
+        return
     os.makedirs(DIST_DIR, exist_ok=True)
 
     gradlew = os.path.join(PROJECT_DIR, "gradlew")

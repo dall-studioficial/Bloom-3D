@@ -98,3 +98,47 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+
+val compileSceneAssets by tasks.registering {
+    group = "build"
+    description = "Compiles raw 3D models/textures from scene-src/ into binary .bin assets."
+    val sceneSrcDir = rootProject.file("scene-src")
+    val assetsSceneDir = file("src/main/assets/scene")
+    val scriptFile = rootProject.file("build_apk.py")
+
+    inputs.dir(sceneSrcDir).optional()
+    inputs.file(scriptFile).optional()
+    outputs.dir(assetsSceneDir)
+
+    doLast {
+        if (!sceneSrcDir.exists() || !scriptFile.exists()) return@doLast
+        val pythonCandidates = if (System.getProperty("os.name").lowercase().contains("win")) {
+            listOf("py", "python", "python3")
+        } else {
+            listOf("python3", "python")
+        }
+        var compiled = false
+        for (py in pythonCandidates) {
+            try {
+                val proc = ProcessBuilder(py, scriptFile.absolutePath, "--assets-only")
+                    .directory(rootProject.projectDir)
+                    .inheritIO()
+                    .start()
+                if (proc.waitFor() == 0) {
+                    compiled = true
+                    break
+                }
+            } catch (_: Exception) {
+                // Try next Python executable
+            }
+        }
+        if (!compiled) {
+            logger.lifecycle("Python not found on PATH; using pre-compiled .bin assets in app/src/main/assets/scene/.")
+        }
+    }
+}
+
+tasks.named("preBuild") {
+    dependsOn(compileSceneAssets)
+}
+
