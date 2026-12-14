@@ -29,6 +29,17 @@
 
 ---
 
+## 📱 Compatibilidad y compilación
+
+- **Android 8.0 (API 26) a Android 16 (API 36):** `minSdk 26`, `compileSdk 36` y `targetSdk 36`.
+- **Java 17** para compilar; edge-to-edge se gestiona con AndroidX y el color dinámico solo se activa desde Android 12.
+- Compila el APK de depuración con `.\gradlew.bat app:assembleDebug`.
+- Los builds `release` usan una firma propia solo si se definen las cuatro variables de entorno `BLOOM_RELEASE_STORE_FILE`, `BLOOM_RELEASE_STORE_PASSWORD`, `BLOOM_RELEASE_KEY_ALIAS` y `BLOOM_RELEASE_KEY_PASSWORD`. Sin ellas, el APK release queda sin firmar; no uses ni publiques un build release sin configurar una clave de lanzamiento segura.
+
+No guardes el keystore ni sus contraseñas en el repositorio. El rango de compatibilidad declarado es API 26–36; Android 17 o posterior puede ejecutar la app, pero aún no está configurado ni verificado como nivel objetivo.
+
+---
+
 ## 👨‍💻 Desarrollador
 
 Creado por **DallStudio**

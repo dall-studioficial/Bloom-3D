@@ -149,6 +149,6 @@
     <string name="about_link_email_title">Correo de contacto</string>
     <string name="about_link_email_subtitle" translatable="false">dall.studioficial@gmail.com</string>
     <string name="about_tech_title" translatable="false">Bloom 3D • Live Wallpaper</string>
-    <string name="about_tech_summary">Jetpack Compose • Material 3 &amp; Material You • OpenGL ES 2.0 (4x MSAA) • Consumo 0% en reposo.</string>
+    <string name="about_tech_summary">Jetpack Compose • Material 3 &amp; Material You • OpenGL ES 2.0 (4x MSAA) • Renderizado pausado cuando el fondo no está visible.</string>
     <string name="about_copyright">© DallStudio • Todos los derechos reservados.</string>
 </resources>

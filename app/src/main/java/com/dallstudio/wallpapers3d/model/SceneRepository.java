@@ -31,8 +31,8 @@ public class SceneRepository {
     public static final String ID_MUSGO = "builtin_musgo";
     public static final String ID_CLUMP = "builtin_clump";
 
-    public static final String SKIN_FLOWER_REALISTIC = ASSET_PREFIX + "scene/tex_flower_realista.bin";
-    public static final String SKIN_FLOWER_CLASSIC = ASSET_PREFIX + "scene/tex_flower.bin";
+    public static final String SKIN_FLOWER_REALISTIC = ASSET_PREFIX + "scene/flores.png";
+    public static final String SKIN_FLOWER_CLASSIC = ASSET_PREFIX + "scene/flores.png";
 
     public static boolean isFixedEnvironment(ModelEntry entry) {
         return entry != null && (ID_DOMO.equals(entry.id) || ID_SUELO.equals(entry.id));
@@ -84,6 +84,19 @@ public class SceneRepository {
         File file = new File(context.getFilesDir(), CONFIG_FILENAME);
         long diskMod = file.exists() ? (file.lastModified() / 100L) : 0L;
         return (MEMORY_VERSION.get() << 24) ^ diskMod;
+    }
+
+    private static String getObjSkinPath(String modelId) {
+        if (ID_SUELO.equals(modelId)) return ASSET_PREFIX + "scene/suelo.jpg";
+        if (ID_FLORES.equals(modelId)) return ASSET_PREFIX + "scene/flores.png";
+        if (ID_ROSE_STEM.equals(modelId) || ID_ROSE_PETALS.equals(modelId)) return ASSET_PREFIX + "scene/rosa.png";
+        if (ID_TULIPAN.equals(modelId)) return ASSET_PREFIX + "scene/tulipan.png";
+        if (ID_LIRIOS.equals(modelId)) return ASSET_PREFIX + "scene/lirios.png";
+        if (ID_ORQUIDEA.equals(modelId)) return ASSET_PREFIX + "scene/orquidea.png";
+        if (ID_MUSGO.equals(modelId)) return ASSET_PREFIX + "scene/musgo.png";
+        if (ID_CLUMP.equals(modelId)) return ASSET_PREFIX + "scene/Flowers.png";
+        if (ID_HONGOS.equals(modelId)) return ASSET_PREFIX + "scene/hongos.png";
+        return "";
     }
 
     private static boolean ensureBuiltinScene(SceneConfig cfg) {
@@ -148,19 +161,40 @@ public class SceneRepository {
             changed = true;
         }
         for (ModelEntry m : cfg.models) {
+            if (m.objPath != null && m.objPath.endsWith(".bin")) {
+                if (ID_DOMO.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/domo.obj";
+                else if (ID_SUELO.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/suelo.obj";
+                else if (ID_FLORES.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/flores.obj";
+                else if (ID_ROSE_STEM.equals(m.id) || ID_ROSE_PETALS.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/rosa.obj";
+                else if (ID_TULIPAN.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/tulipan.obj";
+                else if (ID_LIRIOS.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/lirios.obj";
+                else if (ID_ORQUIDEA.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/orquidea.obj";
+                else if (ID_MUSGO.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/musgo.obj";
+                else if (ID_CLUMP.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/Flower_2_Clump.obj";
+                else if (ID_HONGOS.equals(m.id)) m.objPath = ASSET_PREFIX + "scene/hongos.obj";
+                changed = true;
+            }
+            if (m.activeSkinPath != null && m.activeSkinPath.endsWith(".bin")) {
+                String newSkin = getObjSkinPath(m.id);
+                if (!newSkin.isEmpty()) {
+                    m.skins.clear();
+                    m.addOrSelectSkin("default", newSkin, true);
+                    changed = true;
+                }
+            }
             if (ID_DOMO.equals(m.id) && m.activeSkinPath != null && !m.activeSkinPath.isEmpty()) {
                 m.skins.clear();
                 m.activeSkinPath = "";
                 changed = true;
             }
-            if (ID_FLORES.equals(m.id) && !(ASSET_PREFIX + "scene/tex_flower.bin").equals(m.activeSkinPath)) {
+            if (ID_FLORES.equals(m.id) && !(ASSET_PREFIX + "scene/flores.png").equals(m.activeSkinPath)) {
                 m.skins.clear();
-                m.addOrSelectSkin("floresv2", ASSET_PREFIX + "scene/tex_flower.bin", true);
+                m.addOrSelectSkin("flores", ASSET_PREFIX + "scene/flores.png", true);
                 changed = true;
             }
-            if (ID_ROSE_STEM.equals(m.id) && !(ASSET_PREFIX + "scene/tex_rose_petal.bin").equals(m.activeSkinPath)) {
+            if (ID_ROSE_STEM.equals(m.id) && !(ASSET_PREFIX + "scene/rosa.png").equals(m.activeSkinPath)) {
                 m.skins.clear();
-                m.addOrSelectSkin("rosa", ASSET_PREFIX + "scene/tex_rose_petal.bin", true);
+                m.addOrSelectSkin("rosa", ASSET_PREFIX + "scene/rosa.png", true);
                 changed = true;
             }
             if (isFixedEnvironment(m) && !m.visible) {
@@ -186,68 +220,68 @@ public class SceneRepository {
     private static List<ModelEntry> createBuiltinModels() {
         List<ModelEntry> list = new ArrayList<>();
 
-        ModelEntry domo = new ModelEntry(ID_DOMO, "Domo Atmosférico", ASSET_PREFIX + "scene/domo.bin");
+        ModelEntry domo = new ModelEntry(ID_DOMO, "Domo Atmosférico", ASSET_PREFIX + "scene/domo.obj");
         domo.activeSkinPath = "";
         domo.flipY = false;
         domo.visible = true;
         list.add(domo);
 
-        ModelEntry suelo = new ModelEntry(ID_SUELO, "Suelo de Césped", ASSET_PREFIX + "scene/suelo.bin");
-        suelo.addOrSelectSkin("suelo", ASSET_PREFIX + "scene/tex_suelo.bin", true);
+        ModelEntry suelo = new ModelEntry(ID_SUELO, "Suelo de Césped", ASSET_PREFIX + "scene/suelo.obj");
+        suelo.addOrSelectSkin("suelo", ASSET_PREFIX + "scene/suelo.jpg", true);
         suelo.flipY = false;
         suelo.visible = true;
         list.add(suelo);
 
-        ModelEntry flores = new ModelEntry(ID_FLORES, "Flores", ASSET_PREFIX + "scene/flores.bin");
-        flores.addOrSelectSkin("floresv2", ASSET_PREFIX + "scene/tex_flower.bin", true);
+        ModelEntry flores = new ModelEntry(ID_FLORES, "Flores", ASSET_PREFIX + "scene/flores.obj");
+        flores.addOrSelectSkin("flores", ASSET_PREFIX + "scene/flores.png", true);
         flores.flipY = false;
         flores.visible = true;
         list.add(flores);
 
-        ModelEntry roseStem = new ModelEntry(ID_ROSE_STEM, "Rosa 3D (Tallo)", ASSET_PREFIX + "scene/rose_stem.bin");
-        roseStem.addOrSelectSkin("rosa", ASSET_PREFIX + "scene/tex_rose_petal.bin", true);
+        ModelEntry roseStem = new ModelEntry(ID_ROSE_STEM, "Rosa 3D (Tallo)", ASSET_PREFIX + "scene/rosa.obj");
+        roseStem.addOrSelectSkin("rosa", ASSET_PREFIX + "scene/rosa.png", true);
         roseStem.flipY = false;
         roseStem.visible = false;
         list.add(roseStem);
 
-        ModelEntry rosePetals = new ModelEntry(ID_ROSE_PETALS, "Rosa 3D", ASSET_PREFIX + "scene/rose_petals.bin");
-        rosePetals.addOrSelectSkin("petal", ASSET_PREFIX + "scene/tex_rose_petal.bin", true);
+        ModelEntry rosePetals = new ModelEntry(ID_ROSE_PETALS, "Rosa 3D", ASSET_PREFIX + "scene/rosa.obj");
+        rosePetals.addOrSelectSkin("petal", ASSET_PREFIX + "scene/rosa.png", true);
         rosePetals.flipY = false;
         rosePetals.visible = false;
         list.add(rosePetals);
 
-        ModelEntry tulipan = new ModelEntry(ID_TULIPAN, "Tulipán", ASSET_PREFIX + "scene/tulipan.bin");
-        tulipan.addOrSelectSkin("tulipan", ASSET_PREFIX + "scene/tex_tulipan.bin", true);
+        ModelEntry tulipan = new ModelEntry(ID_TULIPAN, "Tulipán", ASSET_PREFIX + "scene/tulipan.obj");
+        tulipan.addOrSelectSkin("tulipan", ASSET_PREFIX + "scene/tulipan.png", true);
         tulipan.flipY = false;
         tulipan.visible = false;
         list.add(tulipan);
 
-        ModelEntry lirios = new ModelEntry(ID_LIRIOS, "Lirios", ASSET_PREFIX + "scene/lirios.bin");
-        lirios.addOrSelectSkin("lirios", ASSET_PREFIX + "scene/tex_lirios.bin", true);
+        ModelEntry lirios = new ModelEntry(ID_LIRIOS, "Lirios", ASSET_PREFIX + "scene/lirios.obj");
+        lirios.addOrSelectSkin("lirios", ASSET_PREFIX + "scene/lirios.png", true);
         lirios.flipY = false;
         lirios.visible = false;
         list.add(lirios);
 
-        ModelEntry orquidea = new ModelEntry(ID_ORQUIDEA, "Orquídeas", ASSET_PREFIX + "scene/orquidea.bin");
-        orquidea.addOrSelectSkin("orquidea", ASSET_PREFIX + "scene/tex_orquidea.bin", true);
+        ModelEntry orquidea = new ModelEntry(ID_ORQUIDEA, "Orquídeas", ASSET_PREFIX + "scene/orquidea.obj");
+        orquidea.addOrSelectSkin("orquidea", ASSET_PREFIX + "scene/orquidea.png", true);
         orquidea.flipY = false;
         orquidea.visible = false;
         list.add(orquidea);
 
-        ModelEntry musgo = new ModelEntry(ID_MUSGO, "Musgo y Pasto Base", ASSET_PREFIX + "scene/musgo.bin");
-        musgo.addOrSelectSkin("musgo", ASSET_PREFIX + "scene/tex_musgo.bin", true);
+        ModelEntry musgo = new ModelEntry(ID_MUSGO, "Musgo y Pasto Base", ASSET_PREFIX + "scene/musgo.obj");
+        musgo.addOrSelectSkin("musgo", ASSET_PREFIX + "scene/musgo.png", true);
         musgo.flipY = false;
         musgo.visible = true;
         list.add(musgo);
 
-        ModelEntry clump = new ModelEntry(ID_CLUMP, "Flores Silvestres", ASSET_PREFIX + "scene/clump.bin");
-        clump.addOrSelectSkin("clump", ASSET_PREFIX + "scene/tex_clump.bin", true);
+        ModelEntry clump = new ModelEntry(ID_CLUMP, "Flores Silvestres", ASSET_PREFIX + "scene/Flower_2_Clump.obj");
+        clump.addOrSelectSkin("clump", ASSET_PREFIX + "scene/Flowers.png", true);
         clump.flipY = false;
         clump.visible = true;
         list.add(clump);
 
-        ModelEntry hongos = new ModelEntry(ID_HONGOS, "Hongos del Jardín", ASSET_PREFIX + "scene/hongos.bin");
-        hongos.addOrSelectSkin("hongos", ASSET_PREFIX + "scene/tex_hongos.bin", true);
+        ModelEntry hongos = new ModelEntry(ID_HONGOS, "Hongos del Jardín", ASSET_PREFIX + "scene/hongos.obj");
+        hongos.addOrSelectSkin("hongos", ASSET_PREFIX + "scene/hongos.png", true);
         hongos.flipY = false;
         hongos.visible = true;
         list.add(hongos);

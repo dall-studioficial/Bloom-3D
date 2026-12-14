@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.update
 import androidx.annotation.StringRes
 import com.dallstudio.wallpapers3d.R
 
-enum class SettingsTab(@StringRes val titleRes: Int) {
+enum class SettingsTab(@param:StringRes val titleRes: Int) {
     SCENE(R.string.tab_scene),
     MOVEMENT(R.string.tab_movement),
     STYLE(R.string.tab_style),

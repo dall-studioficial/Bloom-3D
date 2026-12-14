@@ -6,36 +6,49 @@ plugins {
 
 android {
     namespace = "com.dallstudio.wallpapers3d"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.dallstudio.wallpapers3d"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 27
         versionName = "3.6.0"
     }
 
+    val releaseStoreFile = providers.environmentVariable("BLOOM_RELEASE_STORE_FILE").orNull
+    val releaseStorePassword = providers.environmentVariable("BLOOM_RELEASE_STORE_PASSWORD").orNull
+    val releaseKeyAlias = providers.environmentVariable("BLOOM_RELEASE_KEY_ALIAS").orNull
+    val releaseKeyPassword = providers.environmentVariable("BLOOM_RELEASE_KEY_PASSWORD").orNull
+    val releaseSigningValues = listOf(
+        releaseStoreFile,
+        releaseStorePassword,
+        releaseKeyAlias,
+        releaseKeyPassword
+    )
+    val hasReleaseSigning = releaseSigningValues.all { !it.isNullOrBlank() }
+    if (releaseSigningValues.any { !it.isNullOrBlank() } && !hasReleaseSigning) {
+        throw GradleException("Configure all BLOOM_RELEASE_* environment variables to sign release builds.")
+    }
+
     signingConfigs {
-        getByName("debug") {
-            val existingKeystore = file("/data/user/0/com.agy/files/.android-build-tools/debug.keystore")
-            if (existingKeystore.exists()) {
-                storeFile = existingKeystore
-                storePassword = "android"
-                keyAlias = "androiddebugkey"
-                keyPassword = "android"
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(requireNotNull(releaseStoreFile))
+                storePassword = requireNotNull(releaseStorePassword)
+                keyAlias = requireNotNull(releaseKeyAlias)
+                keyPassword = requireNotNull(releaseKeyPassword)
             }
         }
     }
 
     buildTypes {
-        debug {
-            signingConfig = signingConfigs.getByName("debug")
-        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -48,8 +61,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
 
     buildFeatures {
@@ -60,6 +75,11 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = true
     }
 }
 

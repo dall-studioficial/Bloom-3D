@@ -102,13 +102,13 @@ import kotlin.math.roundToInt
 
 private data class VisualChipOption(
     val id: String,
-    @StringRes val labelRes: Int,
+    @param:StringRes val labelRes: Int,
     val colors: List<Color>
 )
 
 private data class FlowerSwatchOption(
     val id: String,
-    @StringRes val labelRes: Int,
+    @param:StringRes val labelRes: Int,
     val colors: List<Color>,
     val isSweep: Boolean = false,
     val darkCheckIcon: Boolean = false
@@ -116,8 +116,8 @@ private data class FlowerSwatchOption(
 
 private data class FlowerModelChipOption(
     val id: String,
-    @StringRes val labelRes: Int,
-    @DrawableRes val iconRes: Int
+    @param:StringRes val labelRes: Int,
+    @param:DrawableRes val iconRes: Int
 )
 
 private val FlowerModelOptions = listOf(
