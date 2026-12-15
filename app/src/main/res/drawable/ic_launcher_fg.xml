@@ -182,15 +182,4 @@
             </gradient>
         </aapt:attr>
     </path>
-
-    <!-- Delicate floating bokeh light motes -->
-    <path
-        android:fillColor="#B3FDE68A"
-        android:pathData="M73,33 m-2.2,0 a2.2,2.2 0,1 1,4.4 0 a2.2,2.2 0,1 1,-4.4 0" />
-    <path
-        android:fillColor="#99A5F3FC"
-        android:pathData="M34,37 m-1.6,0 a1.6,1.6 0,1 1,3.2 0 a1.6,1.6 0,1 1,-3.2 0" />
-    <path
-        android:fillColor="#80F9A8D4"
-        android:pathData="M76,60 m-1.4,0 a1.4,1.4 0,1 1,2.8 0 a1.4,1.4 0,1 1,-2.8 0" />
 </vector>
