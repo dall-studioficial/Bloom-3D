@@ -56,6 +56,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshProState()
+    }
+
     private fun launchLiveWallpaperSetter(onFallbackError: (String) -> Unit) {
         try {
             val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {

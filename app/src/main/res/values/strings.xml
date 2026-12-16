@@ -6,149 +6,179 @@
     <string name="app_name" translatable="false">Bloom 3D</string>
     <string name="brand_title" translatable="false">Bloom 3D</string>
     <string name="brand_badge" translatable="false">Live Wallpaper</string>
-    <string name="wallpaper_label">Bloom 3D • Fondo Animado</string>
-    <string name="wallpaper_description">Fondo de pantalla 3D interactivo con flores, musgo y atmósferas personalizables, giro horizontal e inclinación vertical.</string>
+    <string name="wallpaper_label">Bloom 3D • Live Wallpaper</string>
+    <string name="wallpaper_description">Interactive 3D live wallpaper with customizable flowers, moss, atmospheres, horizontal rotation, and vertical tilt.</string>
 
     <!-- =================================================================== -->
     <!-- Navigation Tabs                                                     -->
     <!-- =================================================================== -->
-    <string name="tab_scene">Escena</string>
-    <string name="tab_movement">Física</string>
-    <string name="tab_style">Estilo</string>
+    <string name="tab_scene">Scene</string>
+    <string name="tab_movement">Physics</string>
+    <string name="tab_style">Style</string>
     <string name="tab_about">Info</string>
 
     <!-- =================================================================== -->
     <!-- Viewport Overlay, Bottom Sheet & Feedback Messages                  -->
     <!-- =================================================================== -->
-    <string name="hint_gesture_controls">↔ Girar   •   ↕ Inclinar</string>
-    <string name="sheet_handle_expand_hint">Desliza o toca para personalizar</string>
-    <string name="btn_settings">Ajustes</string>
-    <string name="btn_apply_wallpaper">Aplicar como Fondo de Pantalla</string>
-    <string name="cd_fullscreen_preview">Vista previa en pantalla completa</string>
-    <string name="cd_show_controls">Mostrar panel de controles</string>
-    <string name="cd_recenter_view">Centrar vista 3D</string>
-    <string name="cd_collapse_controls">Colapsar controles</string>
-    <string name="cd_expand_controls">Expandir controles</string>
-    <string name="msg_view_centered">Vista centrada</string>
-    <string name="msg_link_open_error">No se pudo abrir el enlace</string>
-    <string name="msg_wallpaper_fallback">Abre Ajustes → Fondo de pantalla → Fondos animados → Bloom 3D</string>
+    <string name="hint_gesture_controls">↔ Rotate   •   ↕ Tilt</string>
+    <string name="sheet_handle_expand_hint">Swipe or tap to customize</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_apply_wallpaper">Set as Wallpaper</string>
+    <string name="cd_fullscreen_preview">Fullscreen preview</string>
+    <string name="cd_show_controls">Show control panel</string>
+    <string name="cd_recenter_view">Recenter 3D view</string>
+    <string name="cd_collapse_controls">Collapse controls</string>
+    <string name="cd_expand_controls">Expand controls</string>
+    <string name="msg_view_centered">View centered</string>
+    <string name="msg_link_open_error">Could not open link</string>
+    <string name="msg_wallpaper_fallback">Open Settings → Wallpaper → Live Wallpapers → Bloom 3D</string>
 
     <!-- =================================================================== -->
     <!-- Section Headers                                                     -->
     <!-- =================================================================== -->
-    <string name="section_garden_elements">ELEMENTOS DEL JARDÍN</string>
-    <string name="section_dome_atmosphere">ATMÓSFERA DEL DOMO</string>
-    <string name="section_camera_framing">ENCUADRE DE CÁMARA</string>
-    <string name="section_horizontal_rotation">GIRO IZQUIERDA / DERECHA</string>
-    <string name="section_vertical_tilt">INCLINACIÓN ARRIBA / ABAJO</string>
-    <string name="section_flower_color">COLOR DE LAS FLORES</string>
-    <string name="section_color_profile">PERFIL DE COLOR 3D</string>
-    <string name="section_lighting_theme">ILUMINACIÓN Y TEMA</string>
-    <string name="section_developer">DESARROLLADOR</string>
-    <string name="section_links_contact">ENLACES Y CONTACTO</string>
-    <string name="section_app_tech">TECNOLOGÍA DE LA APP</string>
+    <string name="section_garden_elements">GARDEN ELEMENTS</string>
+    <string name="section_dome_atmosphere">DOME ATMOSPHERE</string>
+    <string name="section_camera_framing">CAMERA FRAMING</string>
+    <string name="section_horizontal_rotation">LEFT / RIGHT ROTATION</string>
+    <string name="section_vertical_tilt">UP / DOWN TILT</string>
+    <string name="section_flower_color">FLOWER COLOR</string>
+    <string name="section_color_profile">3D COLOR PROFILE</string>
+    <string name="section_lighting_theme">LIGHTING &amp; THEME</string>
+    <string name="section_developer">DEVELOPER</string>
+    <string name="section_links_contact">LINKS &amp; CONTACT</string>
+    <string name="section_app_tech">APP TECH</string>
 
     <!-- =================================================================== -->
     <!-- Garden Elements & Flower Models                                     -->
     <!-- =================================================================== -->
-    <string name="element_flores">Flores</string>
-    <string name="element_rose">Rosa 3D</string>
-    <string name="element_tulip">Tulipán</string>
-    <string name="element_lilies">Lirios</string>
-    <string name="element_orchids">Orquídeas</string>
-    <string name="element_moss">Musgo y Pasto Base</string>
-    <string name="element_wildflowers">Flores Silvestres</string>
-    <string name="element_mushrooms">Hongos</string>
-    <string name="element_visibility_subtitle">Mostrar u ocultar sobre el escenario</string>
+    <string name="element_flores">Flowers</string>
+    <string name="element_rose">3D Rose</string>
+    <string name="element_tulip">Tulip</string>
+    <string name="element_lilies">Lilies</string>
+    <string name="element_orchids">Orchids</string>
+    <string name="element_moss">Moss &amp; Base Grass</string>
+    <string name="element_wildflowers">Wildflowers</string>
+    <string name="element_mushrooms">Mushrooms</string>
+    <string name="element_visibility_subtitle">Show or hide on the scene</string>
 
-    <string name="size_flores">Tamaño de las flores</string>
-    <string name="size_rose">Tamaño de la rosa</string>
-    <string name="size_tulip">Tamaño del tulipán</string>
-    <string name="size_lilies">Tamaño de los lirios</string>
-    <string name="size_orchids">Tamaño de las orquídeas</string>
-    <string name="size_moss">Tamaño del musgo</string>
-    <string name="size_wildflowers">Tamaño de flores silvestres</string>
-    <string name="size_mushrooms">Tamaño de los hongos</string>
-    <string name="size_default">Tamaño</string>
+    <string name="size_flores">Flowers size</string>
+    <string name="size_rose">Rose size</string>
+    <string name="size_tulip">Tulip size</string>
+    <string name="size_lilies">Lilies size</string>
+    <string name="size_orchids">Orchids size</string>
+    <string name="size_moss">Moss size</string>
+    <string name="size_wildflowers">Wildflowers size</string>
+    <string name="size_mushrooms">Mushrooms size</string>
+    <string name="size_default">Size</string>
 
     <!-- =================================================================== -->
     <!-- Dome Atmospheres                                                    -->
     <!-- =================================================================== -->
-    <string name="dome_meadow_bokeh">Jardín Bokeh</string>
-    <string name="dome_golden_sunset">Atardecer</string>
-    <string name="dome_starry_night">Noche Mágica</string>
-    <string name="dome_spring_sky">Mañana Clara</string>
-    <string name="dome_pastel_dream">Bruma Pastel</string>
+    <string name="dome_meadow_bokeh">Bokeh Garden</string>
+    <string name="dome_golden_sunset">Sunset</string>
+    <string name="dome_starry_night">Magic Night</string>
+    <string name="dome_spring_sky">Clear Morning</string>
+    <string name="dome_pastel_dream">Pastel Mist</string>
 
     <!-- =================================================================== -->
     <!-- Flower Colors                                                       -->
     <!-- =================================================================== -->
     <string name="color_multicolor">Multicolor</string>
-    <string name="color_red">Rojas</string>
-    <string name="color_pink">Rosas</string>
-    <string name="color_yellow">Amarillas</string>
-    <string name="color_white">Blancas</string>
-    <string name="color_blue">Azules</string>
-    <string name="color_purple">Moradas</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_white">White</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_purple">Purple</string>
 
     <!-- =================================================================== -->
     <!-- 3D Color Profiles                                                   -->
     <!-- =================================================================== -->
     <string name="profile_natural">Natural</string>
-    <string name="profile_vibrant">Vibrante</string>
-    <string name="profile_pastel">Pastel Suave</string>
-    <string name="profile_mono_amoled">Blanco y Negro</string>
-    <string name="profile_warm_gold">Dorado Cálido</string>
+    <string name="profile_vibrant">Vibrant</string>
+    <string name="profile_pastel">Soft Pastel</string>
+    <string name="profile_mono_amoled">Black &amp; White</string>
+    <string name="profile_warm_gold">Warm Gold</string>
 
     <!-- =================================================================== -->
     <!-- Camera Framing Controls                                             -->
     <!-- =================================================================== -->
-    <string name="setting_camera_zoom">Zoom de cámara</string>
-    <string name="setting_scene_scale">Escala de la escena</string>
-    <string name="setting_focus_height">Altura del foco</string>
+    <string name="setting_camera_zoom">Camera zoom</string>
+    <string name="setting_scene_scale">Scene scale</string>
+    <string name="setting_focus_height">Focus height</string>
 
     <!-- =================================================================== -->
     <!-- Physics & Motion Controls                                           -->
     <!-- =================================================================== -->
-    <string name="setting_launcher_swipe_title">Girar al deslizar escritorio</string>
-    <string name="setting_launcher_swipe_subtitle">Rota suavemente al cambiar de página en el inicio</string>
-    <string name="setting_touch_yaw_sensitivity">Sensibilidad de giro táctil</string>
-    <string name="setting_auto_rotate_title">Giro automático continuo</string>
-    <string name="setting_auto_rotate_subtitle">Rotación suave constante en tiempo real</string>
-    <string name="setting_auto_rotate_speed">Velocidad de giro</string>
-    <string name="setting_auto_rotate_reverse_title">Invertir sentido de giro</string>
-    <string name="setting_auto_rotate_reverse_subtitle">Cambia entre sentido horario y antihorario</string>
-    <string name="setting_touch_tilt_title">Inclinación táctil vertical</string>
-    <string name="setting_touch_tilt_subtitle">Permite inclinar arriba y abajo deslizando el dedo</string>
-    <string name="setting_touch_tilt_sensitivity">Sensibilidad de inclinación</string>
-    <string name="setting_default_pitch">Ángulo vertical base</string>
+    <string name="setting_launcher_swipe_title">Rotate on home swipe</string>
+    <string name="setting_launcher_swipe_subtitle">Smoothly rotates when switching home screen pages</string>
+    <string name="setting_touch_yaw_sensitivity">Touch rotation sensitivity</string>
+    <string name="setting_auto_rotate_title">Continuous auto rotation</string>
+    <string name="setting_auto_rotate_subtitle">Constant smooth real-time rotation</string>
+    <string name="setting_auto_rotate_speed">Rotation speed</string>
+    <string name="setting_auto_rotate_reverse_title">Reverse rotation direction</string>
+    <string name="setting_auto_rotate_reverse_subtitle">Switch between clockwise and counter-clockwise</string>
+    <string name="setting_touch_tilt_title">Vertical touch tilt</string>
+    <string name="setting_touch_tilt_subtitle">Tilt up and down by sliding your finger</string>
+    <string name="setting_touch_tilt_sensitivity">Tilt sensitivity</string>
+    <string name="setting_default_pitch">Base vertical angle</string>
 
     <!-- =================================================================== -->
     <!-- Lighting & Theme Controls                                           -->
     <!-- =================================================================== -->
-    <string name="setting_light_intensity">Exposición / Brillo 3D</string>
-    <string name="setting_dynamic_theme_title">Tema dinámico Material You</string>
-    <string name="setting_dynamic_theme_subtitle">Adapta los controles M3 oscuros a la paleta de tu Android</string>
+    <string name="setting_light_intensity">3D Exposure / Brightness</string>
+    <string name="setting_dynamic_theme_title">Material You dynamic theme</string>
+    <string name="setting_dynamic_theme_subtitle">Adapts dark M3 controls to your Android color palette</string>
 
     <!-- =================================================================== -->
     <!-- About & Developer                                                   -->
     <!-- =================================================================== -->
     <string name="about_dev_name" translatable="false">DallStudio</string>
     <string name="about_app_version" translatable="false">v3.6.0</string>
-    <string name="about_dev_tagline">Android MultiDevice &amp; Diseño UI/UX</string>
-    <string name="about_dev_bio">Portafolio de desarrollo Android MultiDevice (Mobile, TV, Auto, Watch) y diseño interactivo UI/UX.</string>
-    <string name="about_visit_website">Visitar dall-studio.web.app</string>
-    <string name="about_link_portfolio_title">Portafolio Web</string>
+    <string name="about_dev_tagline">Android MultiDevice &amp; UI/UX Design</string>
+    <string name="about_dev_bio">Android MultiDevice development portfolio (Mobile, TV, Auto, Watch) and interactive UI/UX design.</string>
+    <string name="about_visit_website">Visit dall-studio.web.app</string>
+    <string name="about_link_portfolio_title">Web Portfolio</string>
     <string name="about_link_portfolio_subtitle" translatable="false">dall-studio.web.app</string>
     <string name="about_link_playstore_title" translatable="false">Google Play Store</string>
-    <string name="about_link_playstore_subtitle">Explorar más apps de DallStudio</string>
+    <string name="about_link_playstore_subtitle">Explore more apps by DallStudio</string>
     <string name="about_link_telegram_title" translatable="false">Telegram</string>
     <string name="about_link_telegram_subtitle" translatable="false">@dall_studioficial</string>
     <string name="about_link_facebook_title" translatable="false">Facebook</string>
-    <string name="about_link_facebook_subtitle">Página oficial de DallStudio</string>
-    <string name="about_link_email_title">Correo de contacto</string>
+    <string name="about_link_facebook_subtitle">Official DallStudio Page</string>
+    <string name="about_link_email_title">Contact Email</string>
     <string name="about_link_email_subtitle" translatable="false">dall.studioficial@gmail.com</string>
     <string name="about_tech_title" translatable="false">Bloom 3D • Live Wallpaper</string>
-    <string name="about_tech_summary">Jetpack Compose • Material 3 &amp; Material You • OpenGL ES 2.0 (4x MSAA) • Renderizado pausado cuando el fondo no está visible.</string>
-    <string name="about_copyright">© DallStudio • Todos los derechos reservados.</string>
+    <string name="about_tech_summary">Jetpack Compose • Material 3 &amp; Material You • OpenGL ES 2.0 (4x MSAA) • Paused rendering when wallpaper is hidden.</string>
+    <string name="about_copyright">© DallStudio • All rights reserved.</string>
+
+    <!-- =================================================================== -->
+    <!-- PRO & Billing                                                       -->
+    <!-- =================================================================== -->
+    <string name="pro_badge_active">👑 PRO Active</string>
+    <string name="pro_badge_chip">PRO</string>
+    <string name="pro_preview_badge">✨ PRO Preview</string>
+    <string name="pro_title">Bloom 3D PRO</string>
+    <string name="pro_unlock_description">Unlock the full lifetime botanical experience with a single purchase:</string>
+    <string name="pro_feature_models">🌷 Exclusive 3D Models: 3D Rose, Lilies &amp; Orchids</string>
+    <string name="pro_feature_atmospheres">🌌 Magical Atmospheres: Magic Night, Sunset &amp; Pastel Mist</string>
+    <string name="pro_feature_elements">🍄 Garden Elements: 3D Mushrooms &amp; Reverse Rotation</string>
+    <string name="pro_feature_palettes">🎨 White, Blue, Purple Color Palettes &amp; 3D Profiles</string>
+    <string name="pro_btn_unlock_price">Unlock PRO • %1$s</string>
+    <string name="pro_btn_unlock_one_time">Unlock PRO (One-Time Payment)</string>
+    <string name="pro_btn_unlock_apply">Unlock PRO to Apply</string>
+    <string name="pro_btn_restore">Restore Purchases</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="skin_label_original">Original</string>
+    <string name="skin_label_realistic">Realistic</string>
+
+    <string name="msg_pro_debug_unlocked">Test Mode: PRO unlocked for local testing.</string>
+    <string name="msg_pro_connecting_retry">Connecting to Google Play Store… Please try again in a few seconds.</string>
+    <string name="msg_pro_purchase_failed">Could not complete purchase: %1$s</string>
+    <string name="msg_pro_purchase_success">Thank you! Bloom 3D PRO successfully unlocked.</string>
+    <string name="msg_pro_debug_restored">Test Mode: Purchases restored locally.</string>
+    <string name="msg_pro_connecting">Connecting to Google Play Store…</string>
+    <string name="msg_pro_restore_success">Purchases successfully restored!</string>
+    <string name="msg_pro_restore_none">No previous purchases found for your account.</string>
+    <string name="msg_pro_restore_error">Error restoring purchases: %1$s</string>
 </resources>

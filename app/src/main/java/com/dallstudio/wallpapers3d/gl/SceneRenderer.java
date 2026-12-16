@@ -107,6 +107,13 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
         }
     }
 
+    private volatile SceneConfig previewConfigOverride = null;
+
+    public void setPreviewConfig(SceneConfig override) {
+        this.previewConfigOverride = override != null ? override.copy() : null;
+        this.forceConfigReload = true;
+    }
+
     public void notifyConfigChanged() {
         forceConfigReload = true;
     }
@@ -269,14 +276,26 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
         smoothedSheetCover += (targetSheetCover - smoothedSheetCover) * Math.min(1.0f, dt * 14.0f);
 
         long nowMs = SystemClock.elapsedRealtime();
-        if (forceConfigReload || (nowMs - lastTokenCheckMs > 500L)) {
+        if (previewConfigOverride != null) {
+            if (forceConfigReload || this.config != previewConfigOverride) {
+                forceConfigReload = false;
+                this.config = previewConfigOverride;
+                if (this.config != null) {
+                    this.autoRotateDir = this.config.autoRotateReverse ? -1f : 1f;
+                    pruneUnusedGpuAssets(this.config);
+                }
+            }
+        } else if (forceConfigReload || (nowMs - lastTokenCheckMs > 500L)) {
             lastTokenCheckMs = nowMs;
             long token = SceneRepository.getChangeToken(appContext);
             if (forceConfigReload || token != lastSyncToken) {
                 forceConfigReload = false;
                 lastSyncToken = token;
                 config = SceneRepository.getConfig(appContext);
-                pruneUnusedGpuAssets(config);
+                if (this.config != null) {
+                    this.autoRotateDir = this.config.autoRotateReverse ? -1f : 1f;
+                    pruneUnusedGpuAssets(this.config);
+                }
             }
         }
 

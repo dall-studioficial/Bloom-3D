@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- =================================================================== -->
+    <!-- App & Wallpaper Metadata                                            -->
+    <!-- =================================================================== -->
+    <string name="wallpaper_label">Bloom 3D • Wallpaper Animasi</string>
+    <string name="wallpaper_description">Wallpaper animasi 3D interaktif dengan bunga, lumut, suasana yang dapat disesuaikan, rotasi horizontal, dan kemiringan vertikal.</string>
+
+    <!-- =================================================================== -->
+    <!-- Navigation Tabs                                                     -->
+    <!-- =================================================================== -->
+    <string name="tab_scene">Adegan</string>
+    <string name="tab_movement">Fisika</string>
+    <string name="tab_style">Gaya</string>
+    <string name="tab_about">Info</string>
+
+    <!-- =================================================================== -->
+    <!-- Viewport Overlay, Bottom Sheet & Feedback Messages                  -->
+    <!-- =================================================================== -->
+    <string name="hint_gesture_controls">↔ Putar   •   ↕ Miringkan</string>
+    <string name="sheet_handle_expand_hint">Usap atau ketuk untuk menyesuaikan</string>
+    <string name="btn_settings">Pengaturan</string>
+    <string name="btn_apply_wallpaper">Terapkan sebagai Wallpaper</string>
+    <string name="cd_fullscreen_preview">Pratinjau layar penuh</string>
+    <string name="cd_show_controls">Tampilkan panel kontrol</string>
+    <string name="cd_recenter_view">Tengahkan tampilan 3D</string>
+    <string name="cd_collapse_controls">Ciutkan kontrol</string>
+    <string name="cd_expand_controls">Perluas kontrol</string>
+    <string name="msg_view_centered">Tampilan ditengahkan</string>
+    <string name="msg_link_open_error">Tidak dapat membuka tautan</string>
+    <string name="msg_wallpaper_fallback">Buka Pengaturan → Wallpaper → Wallpaper Animasi → Bloom 3D</string>
+
+    <!-- =================================================================== -->
+    <!-- Section Headers                                                     -->
+    <!-- =================================================================== -->
+    <string name="section_garden_elements">ELEMEN TAMAN</string>
+    <string name="section_dome_atmosphere">SUASANA KUBAH</string>
+    <string name="section_camera_framing">BINGKAI KAMERA</string>
+    <string name="section_horizontal_rotation">ROTASI KIRI / KANAN</string>
+    <string name="section_vertical_tilt">KEMIRINGAN ATAS / BAWAH</string>
+    <string name="section_flower_color">WARNA BUNGA</string>
+    <string name="section_color_profile">PROFIL WARNA 3D</string>
+    <string name="section_lighting_theme">PENCAHAYAAN &amp; TEMA</string>
+    <string name="section_developer">PENGEMBANG</string>
+    <string name="section_links_contact">TAUTAN &amp; KONTAK</string>
+    <string name="section_app_tech">TEKNOLOGI APLIKASI</string>
+
+    <!-- =================================================================== -->
+    <!-- Garden Elements & Flower Models                                     -->
+    <!-- =================================================================== -->
+    <string name="element_flores">Bunga</string>
+    <string name="element_rose">Mawar 3D</string>
+    <string name="element_tulip">Tulip</string>
+    <string name="element_lilies">Bunga Bakung</string>
+    <string name="element_orchids">Anggrek</string>
+    <string name="element_moss">Lumut &amp; Rumput Dasar</string>
+    <string name="element_wildflowers">Bunga Liar</string>
+    <string name="element_mushrooms">Jamur</string>
+    <string name="element_visibility_subtitle">Tampilkan atau sembunyikan di adegan</string>
+
+    <string name="size_flores">Ukuran bunga</string>
+    <string name="size_rose">Ukuran mawar</string>
+    <string name="size_tulip">Ukuran tulip</string>
+    <string name="size_lilies">Ukuran bunga bakung</string>
+    <string name="size_orchids">Ukuran anggrek</string>
+    <string name="size_moss">Ukuran lumut</string>
+    <string name="size_wildflowers">Ukuran bunga liar</string>
+    <string name="size_mushrooms">Ukuran jamur</string>
+    <string name="size_default">Ukuran</string>
+
+    <!-- =================================================================== -->
+    <!-- Dome Atmospheres                                                    -->
+    <!-- =================================================================== -->
+    <string name="dome_meadow_bokeh">Taman Bokeh</string>
+    <string name="dome_golden_sunset">Matahari Terbenam</string>
+    <string name="dome_starry_night">Malam Ajaib</string>
+    <string name="dome_spring_sky">Pagi Cerah</string>
+    <string name="dome_pastel_dream">Kabut Pastel</string>
+
+    <!-- =================================================================== -->
+    <!-- Flower Colors                                                       -->
+    <!-- =================================================================== -->
+    <string name="color_multicolor">Multiwarna</string>
+    <string name="color_red">Merah</string>
+    <string name="color_pink">Merah Muda</string>
+    <string name="color_yellow">Kuning</string>
+    <string name="color_white">Putih</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_purple">Ungu</string>
+
+    <!-- =================================================================== -->
+    <!-- 3D Color Profiles                                                   -->
+    <!-- =================================================================== -->
+    <string name="profile_natural">Alami</string>
+    <string name="profile_vibrant">Cerah</string>
+    <string name="profile_pastel">Pastel Lembut</string>
+    <string name="profile_mono_amoled">Hitam &amp; Putih</string>
+    <string name="profile_warm_gold">Emas Hangat</string>
+
+    <!-- =================================================================== -->
+    <!-- Camera Framing Controls                                             -->
+    <!-- =================================================================== -->
+    <string name="setting_camera_zoom">Zoom kamera</string>
+    <string name="setting_scene_scale">Skala adegan</string>
+    <string name="setting_focus_height">Tinggi fokus</string>
+
+    <!-- =================================================================== -->
+    <!-- Physics & Motion Controls                                           -->
+    <!-- =================================================================== -->
+    <string name="setting_launcher_swipe_title">Putar saat mengusap beranda</string>
+    <string name="setting_launcher_swipe_subtitle">Berputar dengan mulus saat berpindah halaman beranda</string>
+    <string name="setting_touch_yaw_sensitivity">Sensitivitas rotasi sentuh</string>
+    <string name="setting_auto_rotate_title">Rotasi otomatis berlanjut</string>
+    <string name="setting_auto_rotate_subtitle">Rotasi mulus yang konstan secara real-time</string>
+    <string name="setting_auto_rotate_speed">Kecepatan rotasi</string>
+    <string name="setting_auto_rotate_reverse_title">Balikkan arah rotasi</string>
+    <string name="setting_auto_rotate_reverse_subtitle">Beralih antara searah dan berlawanan arah jarum jam</string>
+    <string name="setting_touch_tilt_title">Kemiringan sentuh vertikal</string>
+    <string name="setting_touch_tilt_subtitle">Miringkan ke atas dan bawah dengan menggeser jari Anda</string>
+    <string name="setting_touch_tilt_sensitivity">Sensitivitas kemiringan</string>
+    <string name="setting_default_pitch">Sudut vertikal dasar</string>
+
+    <!-- =================================================================== -->
+    <!-- Lighting & Theme Controls                                           -->
+    <!-- =================================================================== -->
+    <string name="setting_light_intensity">Eksposur / Kecerahan 3D</string>
+    <string name="setting_dynamic_theme_title">Tema dinamis Material You</string>
+    <string name="setting_dynamic_theme_subtitle">Menyesuaikan kontrol M3 gelap ke palet warna Android Anda</string>
+
+    <!-- =================================================================== -->
+    <!-- About & Developer                                                   -->
+    <!-- =================================================================== -->
+    <string name="about_dev_tagline">Android MultiDevice &amp; Desain UI/UX</string>
+    <string name="about_dev_bio">Portofolio pengembangan Android MultiDevice (Seluler, TV, Auto, Jam Tangan) dan desain UI/UX interaktif.</string>
+    <string name="about_visit_website">Kunjungi dall-studio.web.app</string>
+    <string name="about_link_portfolio_title">Portofolio Web</string>
+    <string name="about_link_playstore_subtitle">Jelajahi lebih banyak aplikasi dari DallStudio</string>
+    <string name="about_link_facebook_subtitle">Halaman Resmi DallStudio</string>
+    <string name="about_link_email_title">Email Kontak</string>
+    <string name="about_tech_summary">Jetpack Compose • Material 3 &amp; Material You • OpenGL ES 2.0 (4x MSAA) • Render dijeda saat wallpaper tidak terlihat.</string>
+    <string name="about_copyright">© DallStudio • Semua hak dilindungi undang-undang.</string>
+
+    <!-- =================================================================== -->
+    <!-- PRO & Billing                                                       -->
+    <!-- =================================================================== -->
+    <string name="pro_badge_active">👑 PRO Aktif</string>
+    <string name="pro_badge_chip">PRO</string>
+    <string name="pro_preview_badge">✨ Pratinjau PRO</string>
+    <string name="pro_title">Bloom 3D PRO</string>
+    <string name="pro_unlock_description">Buka pengalaman botani seumur hidup hanya dengan sekali pembayaran:</string>
+    <string name="pro_feature_models">🌷 Model 3D Eksklusif: Mawar 3D, Bunga Bakung &amp; Anggrek</string>
+    <string name="pro_feature_atmospheres">🌌 Suasana Ajaib: Malam Ajaib, Matahari Terbenam &amp; Kabut Pastel</string>
+    <string name="pro_feature_elements">🍄 Elemen Taman: Jamur 3D &amp; Rotasi Terbalik</string>
+    <string name="pro_feature_palettes">🎨 Palet Warna Putih, Biru, Ungu &amp; Profil 3D</string>
+    <string name="pro_btn_unlock_price">Buka PRO • %1$s</string>
+    <string name="pro_btn_unlock_one_time">Buka PRO (Sekali Bayar)</string>
+    <string name="pro_btn_unlock_apply">Buka PRO untuk Menerapkan</string>
+    <string name="pro_btn_restore">Pulihkan Pembelian</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="skin_label_original">Original</string>
+    <string name="skin_label_realistic">Realistis</string>
+
+    <string name="msg_pro_debug_unlocked">Mode Uji: PRO dibuka untuk pengujian lokal.</string>
+    <string name="msg_pro_connecting_retry">Menghubungkan ke Google Play Store… Silakan coba lagi dalam beberapa detik.</string>
+    <string name="msg_pro_purchase_failed">Tidak dapat menyelesaikan pembelian: %1$s</string>
+    <string name="msg_pro_purchase_success">Terima kasih! Bloom 3D PRO berhasil dibuka.</string>
+    <string name="msg_pro_debug_restored">Mode Uji: Pembelian dipulihkan secara lokal.</string>
+    <string name="msg_pro_connecting">Menghubungkan ke Google Play Store…</string>
+    <string name="msg_pro_restore_success">Pembelian berhasil dipulihkan!</string>
+    <string name="msg_pro_restore_none">Tidak ada pembelian sebelumnya yang ditemukan untuk akun Anda.</string>
+    <string name="msg_pro_restore_error">Gagal memulihkan pembelian: %1$s</string>
+</resources>

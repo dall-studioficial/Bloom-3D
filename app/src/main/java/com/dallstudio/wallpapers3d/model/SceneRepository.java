@@ -102,7 +102,7 @@ public class SceneRepository {
         boolean changed = false;
         if (!matches) {
             String activeFlowerId = ID_FLORES;
-            boolean prevHongosVis = true;
+            boolean prevHongosVis = false;
             float prevHongosScale = 1.0f;
             boolean prevMusgoVis = true;
             float prevMusgoScale = 1.0f;
@@ -249,7 +249,7 @@ public class SceneRepository {
         ModelEntry hongos = new ModelEntry(ID_HONGOS, "Hongos del Jardín", ASSET_PREFIX + "scene/hongos.bin");
         hongos.addOrSelectSkin("hongos", ASSET_PREFIX + "scene/tex_hongos.bin", true);
         hongos.flipY = false;
-        hongos.visible = true;
+        hongos.visible = false;
         list.add(hongos);
 
         return list;

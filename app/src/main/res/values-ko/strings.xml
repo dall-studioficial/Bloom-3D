@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- =================================================================== -->
+    <!-- App & Wallpaper Metadata                                            -->
+    <!-- =================================================================== -->
+    <string name="wallpaper_label">Bloom 3D • 라이브 배경화면</string>
+    <string name="wallpaper_description">꽃, 이끼, 맞춤형 분위기, 수평 회전 및 수직 기울기를 제공하는 대화형 3D 라이브 배경화면입니다.</string>
+
+    <!-- =================================================================== -->
+    <!-- Navigation Tabs                                                     -->
+    <!-- =================================================================== -->
+    <string name="tab_scene">장면</string>
+    <string name="tab_movement">물리 효과</string>
+    <string name="tab_style">스타일</string>
+    <string name="tab_about">정보</string>
+
+    <!-- =================================================================== -->
+    <!-- Viewport Overlay, Bottom Sheet & Feedback Messages                  -->
+    <!-- =================================================================== -->
+    <string name="hint_gesture_controls">↔ 회전   •   ↕ 기울이기</string>
+    <string name="sheet_handle_expand_hint">스와이프하거나 터치하여 맞춤설정</string>
+    <string name="btn_settings">설정</string>
+    <string name="btn_apply_wallpaper">배경화면으로 설정</string>
+    <string name="cd_fullscreen_preview">전체 화면 미리보기</string>
+    <string name="cd_show_controls">제어판 표시</string>
+    <string name="cd_recenter_view">3D 뷰 중앙 정렬</string>
+    <string name="cd_collapse_controls">제어판 접기</string>
+    <string name="cd_expand_controls">제어판 펼치기</string>
+    <string name="msg_view_centered">시점이 중앙으로 정렬되었습니다</string>
+    <string name="msg_link_open_error">링크를 열 수 없습니다</string>
+    <string name="msg_wallpaper_fallback">설정 → 배경화면 → 라이브 배경화면 → Bloom 3D로 이동하세요</string>
+
+    <!-- =================================================================== -->
+    <!-- Section Headers                                                     -->
+    <!-- =================================================================== -->
+    <string name="section_garden_elements">정원 요소</string>
+    <string name="section_dome_atmosphere">돔 분위기</string>
+    <string name="section_camera_framing">카메라 구도</string>
+    <string name="section_horizontal_rotation">좌 / 우 회전</string>
+    <string name="section_vertical_tilt">상 / 하 기울기</string>
+    <string name="section_flower_color">꽃 색상</string>
+    <string name="section_color_profile">3D 색상 프로필</string>
+    <string name="section_lighting_theme">조명 및 테마</string>
+    <string name="section_developer">개발자</string>
+    <string name="section_links_contact">링크 및 문의</string>
+    <string name="section_app_tech">앱 기술 정보</string>
+
+    <!-- =================================================================== -->
+    <!-- Garden Elements & Flower Models                                     -->
+    <!-- =================================================================== -->
+    <string name="element_flores">꽃</string>
+    <string name="element_rose">3D 장미</string>
+    <string name="element_tulip">튤립</string>
+    <string name="element_lilies">백합</string>
+    <string name="element_orchids">난초</string>
+    <string name="element_moss">이끼 및 바닥 풀</string>
+    <string name="element_wildflowers">야생화</string>
+    <string name="element_mushrooms">버섯</string>
+    <string name="element_visibility_subtitle">장면에 표시하거나 숨기기</string>
+
+    <string name="size_flores">꽃 크기</string>
+    <string name="size_rose">장미 크기</string>
+    <string name="size_tulip">튤립 크기</string>
+    <string name="size_lilies">백합 크기</string>
+    <string name="size_orchids">난초 크기</string>
+    <string name="size_moss">이끼 크기</string>
+    <string name="size_wildflowers">야생화 크기</string>
+    <string name="size_mushrooms">버섯 크기</string>
+    <string name="size_default">크기</string>
+
+    <!-- =================================================================== -->
+    <!-- Dome Atmospheres                                                    -->
+    <!-- =================================================================== -->
+    <string name="dome_meadow_bokeh">보케 정원</string>
+    <string name="dome_golden_sunset">노을</string>
+    <string name="dome_starry_night">신비로운 밤</string>
+    <string name="dome_spring_sky">맑은 아침</string>
+    <string name="dome_pastel_dream">파스텔 안개</string>
+
+    <!-- =================================================================== -->
+    <!-- Flower Colors                                                       -->
+    <!-- =================================================================== -->
+    <string name="color_multicolor">멀티컬러</string>
+    <string name="color_red">빨간색</string>
+    <string name="color_pink">분홍색</string>
+    <string name="color_yellow">노란색</string>
+    <string name="color_white">흰색</string>
+    <string name="color_blue">파란색</string>
+    <string name="color_purple">보라색</string>
+
+    <!-- =================================================================== -->
+    <!-- 3D Color Profiles                                                   -->
+    <!-- =================================================================== -->
+    <string name="profile_natural">내추럴</string>
+    <string name="profile_vibrant">비비드</string>
+    <string name="profile_pastel">소프트 파스텔</string>
+    <string name="profile_mono_amoled">흑백</string>
+    <string name="profile_warm_gold">웜 골드</string>
+
+    <!-- =================================================================== -->
+    <!-- Camera Framing Controls                                             -->
+    <!-- =================================================================== -->
+    <string name="setting_camera_zoom">카메라 줌</string>
+    <string name="setting_scene_scale">장면 비율</string>
+    <string name="setting_focus_height">초점 높이</string>
+
+    <!-- =================================================================== -->
+    <!-- Physics & Motion Controls                                           -->
+    <!-- =================================================================== -->
+    <string name="setting_launcher_swipe_title">홈 화면 스와이프 시 회전</string>
+    <string name="setting_launcher_swipe_subtitle">홈 화면 페이지 전환 시 부드럽게 회전합니다</string>
+    <string name="setting_touch_yaw_sensitivity">터치 회전 감도</string>
+    <string name="setting_auto_rotate_title">연속 자동 회전</string>
+    <string name="setting_auto_rotate_subtitle">실시간으로 부드럽고 지속적인 회전</string>
+    <string name="setting_auto_rotate_speed">회전 속도</string>
+    <string name="setting_auto_rotate_reverse_title">회전 방향 반전</string>
+    <string name="setting_auto_rotate_reverse_subtitle">시계 방향 및 반시계 방향 전환</string>
+    <string name="setting_touch_tilt_title">수직 터치 기울기</string>
+    <string name="setting_touch_tilt_subtitle">손가락으로 드래그하여 위아래로 기울이기</string>
+    <string name="setting_touch_tilt_sensitivity">기울기 감도</string>
+    <string name="setting_default_pitch">기본 수직 각도</string>
+
+    <!-- =================================================================== -->
+    <!-- Lighting & Theme Controls                                           -->
+    <!-- =================================================================== -->
+    <string name="setting_light_intensity">3D 노출 / 밝기</string>
+    <string name="setting_dynamic_theme_title">Material You 다이내믹 테마</string>
+    <string name="setting_dynamic_theme_subtitle">Android 색상 팔레트에 다크 M3 컨트롤을 맞춥니다</string>
+
+    <!-- =================================================================== -->
+    <!-- About & Developer                                                   -->
+    <!-- =================================================================== -->
+    <string name="about_dev_tagline">Android 멀티디바이스 &amp; UI/UX 디자인</string>
+    <string name="about_dev_bio">Android 멀티디바이스 개발 포트폴리오(모바일, TV, 오토, 워치) 및 인터랙티브 UI/UX 디자인입니다.</string>
+    <string name="about_visit_website">dall-studio.web.app 방문하기</string>
+    <string name="about_link_portfolio_title">웹 포트폴리오</string>
+    <string name="about_link_playstore_subtitle">DallStudio의 더 많은 앱 둘러보기</string>
+    <string name="about_link_facebook_subtitle">DallStudio 공식 페이지</string>
+    <string name="about_link_email_title">문의 이메일</string>
+    <string name="about_tech_summary">Jetpack Compose • Material 3 &amp; Material You • OpenGL ES 2.0 (4x MSAA) • 배경화면 미표시 시 렌더링 일시 중지.</string>
+    <string name="about_copyright">© DallStudio • All rights reserved.</string>
+
+    <!-- =================================================================== -->
+    <!-- PRO & Billing                                                       -->
+    <!-- =================================================================== -->
+    <string name="pro_badge_active">👑 PRO 활성화됨</string>
+    <string name="pro_badge_chip">PRO</string>
+    <string name="pro_preview_badge">✨ PRO 미리보기</string>
+    <string name="pro_title">Bloom 3D PRO</string>
+    <string name="pro_unlock_description">단 한 번의 결제로 평생 모든 식물 경험을 해제하세요:</string>
+    <string name="pro_feature_models">🌷 전용 3D 모델: 3D 장미, 백합 및 난초</string>
+    <string name="pro_feature_atmospheres">🌌 환상적인 분위기: 신비로운 밤, 노을 및 파스텔 안개</string>
+    <string name="pro_feature_elements">🍄 정원 요소: 3D 버섯 및 역방향 회전</string>
+    <string name="pro_feature_palettes">🎨 화이트, 블루, 퍼플 색상 팔레트 및 3D 프로필</string>
+    <string name="pro_btn_unlock_price">PRO 해제 • %1$s</string>
+    <string name="pro_btn_unlock_one_time">PRO 해제 (일회성 결제)</string>
+    <string name="pro_btn_unlock_apply">적용하려면 PRO 해제</string>
+    <string name="pro_btn_restore">구매 복원</string>
+    <string name="btn_cancel">취소</string>
+    <string name="skin_label_original">오리지널</string>
+    <string name="skin_label_realistic">리얼리스틱</string>
+
+    <string name="msg_pro_debug_unlocked">테스트 모드: 로컬 테스트용 PRO 해제됨.</string>
+    <string name="msg_pro_connecting_retry">Google Play 스토어에 연결 중… 잠시 후 다시 시도해 주세요.</string>
+    <string name="msg_pro_purchase_failed">구매를 완료할 수 없습니다: %1$s</string>
+    <string name="msg_pro_purchase_success">감사합니다! Bloom 3D PRO가 성공적으로 해제되었습니다.</string>
+    <string name="msg_pro_debug_restored">테스트 모드: 로컬에서 구매 복원됨.</string>
+    <string name="msg_pro_connecting">Google Play 스토어에 연결 중…</string>
+    <string name="msg_pro_restore_success">구매가 성공적으로 복원되었습니다!</string>
+    <string name="msg_pro_restore_none">계정에 등록된 이전 구매 내역이 없습니다.</string>
+    <string name="msg_pro_restore_error">구매 복원 중 오류 발생: %1$s</string>
+</resources>

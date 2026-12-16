@@ -1,5 +1,6 @@
 package com.dallstudio.wallpapers3d.ui
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -42,6 +43,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -58,6 +60,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -93,6 +96,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.dallstudio.wallpapers3d.R
 import com.dallstudio.wallpapers3d.gl.SceneRenderer
+import com.dallstudio.wallpapers3d.model.ProPolicy
 import com.dallstudio.wallpapers3d.model.SceneRepository
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -127,14 +131,14 @@ private val FlowerModelOptions = listOf(
         iconRes = R.drawable.ic_flower_bouquet
     ),
     FlowerModelChipOption(
-        id = SceneRepository.ID_ROSE_PETALS,
-        labelRes = R.string.element_rose,
-        iconRes = R.drawable.ic_flower_rose
-    ),
-    FlowerModelChipOption(
         id = SceneRepository.ID_TULIPAN,
         labelRes = R.string.element_tulip,
         iconRes = R.drawable.ic_flower_tulip
+    ),
+    FlowerModelChipOption(
+        id = SceneRepository.ID_ROSE_PETALS,
+        labelRes = R.string.element_rose,
+        iconRes = R.drawable.ic_flower_rose
     ),
     FlowerModelChipOption(
         id = SceneRepository.ID_LIRIOS,
@@ -152,27 +156,27 @@ private val DomePresetOptions = listOf(
     VisualChipOption(
         id = "meadow_bokeh",
         labelRes = R.string.dome_meadow_bokeh,
-        colors = listOf(Color(0xFF38BDF8), Color(0xFF34D399), Color(0xFFA3E635))
-    ),
-    VisualChipOption(
-        id = "golden_sunset",
-        labelRes = R.string.dome_golden_sunset,
-        colors = listOf(Color(0xFFF97316), Color(0xFFFB7185), Color(0xFFFACC15))
-    ),
-    VisualChipOption(
-        id = "starry_night",
-        labelRes = R.string.dome_starry_night,
-        colors = listOf(Color(0xFF1E1B4B), Color(0xFF4338CA), Color(0xFF818CF8))
+        colors = listOf(Color(0xFF5E9C54), Color(0xFFC7E298))
     ),
     VisualChipOption(
         id = "spring_sky",
         labelRes = R.string.dome_spring_sky,
-        colors = listOf(Color(0xFF0EA5E9), Color(0xFF7DD3FC), Color(0xFFE0F2FE))
+        colors = listOf(Color(0xFF64B5F6), Color(0xFFE1F5FE))
+    ),
+    VisualChipOption(
+        id = "starry_night",
+        labelRes = R.string.dome_starry_night,
+        colors = listOf(Color(0xFF0B1B3D), Color(0xFF2C3E6B))
+    ),
+    VisualChipOption(
+        id = "golden_sunset",
+        labelRes = R.string.dome_golden_sunset,
+        colors = listOf(Color(0xFFE65100), Color(0xFFFFB74D))
     ),
     VisualChipOption(
         id = "pastel_dream",
         labelRes = R.string.dome_pastel_dream,
-        colors = listOf(Color(0xFFC084FC), Color(0xFFF472B6), Color(0xFFFDE68A))
+        colors = listOf(Color(0xFFCE93D8), Color(0xFFF8BBD0))
     )
 )
 
@@ -181,48 +185,42 @@ private val FlowerColorSwatches = listOf(
         id = "multicolor",
         labelRes = R.string.color_multicolor,
         colors = listOf(
-            Color(0xFFFF4D5E),
-            Color(0xFFFF85C0),
-            Color(0xFFFFD84D),
-            Color(0xFF4ADE80),
-            Color(0xFF4DA6FF),
-            Color(0xFFB469FF),
-            Color(0xFFFF4D5E)
+            Color(0xFFE53935), Color(0xFFF48FB1), Color(0xFFFDD835),
+            Color(0xFF1E88E5), Color(0xFF8E24AA)
         ),
-        isSweep = true,
-        darkCheckIcon = false
+        isSweep = true
     ),
     FlowerSwatchOption(
         id = "red",
         labelRes = R.string.color_red,
-        colors = listOf(Color(0xFFFF5969), Color(0xFFC41935))
+        colors = listOf(Color(0xFFD32F2F), Color(0xFFFF6666))
     ),
     FlowerSwatchOption(
         id = "pink",
         labelRes = R.string.color_pink,
-        colors = listOf(Color(0xFFFF8CC2), Color(0xFFE04388))
+        colors = listOf(Color(0xFFE91E63), Color(0xFFF48FB1))
     ),
     FlowerSwatchOption(
         id = "yellow",
         labelRes = R.string.color_yellow,
-        colors = listOf(Color(0xFFFFE566), Color(0xFFE29D0D)),
+        colors = listOf(Color(0xFFFBC02D), Color(0xFFFFF176)),
         darkCheckIcon = true
     ),
     FlowerSwatchOption(
         id = "white",
         labelRes = R.string.color_white,
-        colors = listOf(Color(0xFFFFFFFF), Color(0xFFCBD5E1)),
+        colors = listOf(Color(0xFFECEFF1), Color(0xFFFFFFFF)),
         darkCheckIcon = true
     ),
     FlowerSwatchOption(
         id = "blue",
         labelRes = R.string.color_blue,
-        colors = listOf(Color(0xFF63B0FF), Color(0xFF2563EB))
+        colors = listOf(Color(0xFF1976D2), Color(0xFF64B5F6))
     ),
     FlowerSwatchOption(
         id = "purple",
         labelRes = R.string.color_purple,
-        colors = listOf(Color(0xFFC488FF), Color(0xFF7C3AED))
+        colors = listOf(Color(0xFF7B1FA2), Color(0xFFBA68C8))
     )
 )
 
@@ -230,36 +228,37 @@ private val ColorModeOptions = listOf(
     VisualChipOption(
         id = "natural",
         labelRes = R.string.profile_natural,
-        colors = listOf(Color(0xFF4ADE80), Color(0xFF38BDF8))
+        colors = listOf(Color(0xFF4CAF50), Color(0xFF81C784))
     ),
     VisualChipOption(
         id = "vibrant",
         labelRes = R.string.profile_vibrant,
-        colors = listOf(Color(0xFFFF3D7F), Color(0xFFFFB800))
+        colors = listOf(Color(0xFFFF5722), Color(0xFFFF9800))
     ),
     VisualChipOption(
         id = "pastel",
         labelRes = R.string.profile_pastel,
-        colors = listOf(Color(0xFFF9A8D4), Color(0xFFA5F3FC))
+        colors = listOf(Color(0xFFB388FF), Color(0xFFFF80AB))
     ),
     VisualChipOption(
         id = "mono_amoled",
         labelRes = R.string.profile_mono_amoled,
-        colors = listOf(Color(0xFFF8FAFC), Color(0xFF1E293B))
+        colors = listOf(Color(0xFF212121), Color(0xFFE0E0E0))
     ),
     VisualChipOption(
         id = "warm_gold",
         labelRes = R.string.profile_warm_gold,
-        colors = listOf(Color(0xFFFDE047), Color(0xFFD97706))
+        colors = listOf(Color(0xFFFF8F00), Color(0xFFFFD54F))
     )
 )
 
-@DrawableRes
+
+
 private fun SettingsTab.iconRes(): Int = when (this) {
-    SettingsTab.SCENE -> R.drawable.ic_cube
-    SettingsTab.MOVEMENT -> R.drawable.ic_motion
-    SettingsTab.STYLE -> R.drawable.ic_palette
-    SettingsTab.ABOUT -> R.drawable.ic_info
+    SettingsTab.SCENE -> R.string.tab_scene
+    SettingsTab.MOVEMENT -> R.string.tab_movement
+    SettingsTab.STYLE -> R.string.tab_style
+    SettingsTab.ABOUT -> R.string.tab_about
 }
 
 @Composable
@@ -270,6 +269,7 @@ fun AuraWallpaperScreen(
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
+    val activity = context as? Activity
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
     val configuration = LocalConfiguration.current
@@ -284,6 +284,15 @@ fun AuraWallpaperScreen(
     }
     val glView = remember(context, sceneRenderer) {
         InteractiveGlView(context, sceneRenderer)
+    }
+
+    // Toast / Snackbar notifications from ProManager or ViewModel
+    LaunchedEffect(uiState.toastMessage) {
+        uiState.toastMessage?.let { msg ->
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(msg)
+            viewModel.clearToastMessage()
+        }
     }
 
     DisposableEffect(glView) {
@@ -333,7 +342,7 @@ fun AuraWallpaperScreen(
             modifier = Modifier.fillMaxSize()
         )
 
-        // 2. Floating M3 Top Brand Pill
+        // 2a. Floating M3 Top Brand Pill
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -384,6 +393,52 @@ fun AuraWallpaperScreen(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                         )
                     }
+                }
+            }
+        }
+
+        // 2b. Floating PRO Status / Indicator Badge
+        if (uiState.isProUnlocked) {
+            Surface(
+                shape = CircleShape,
+                color = Color(0xFFFFB703),
+                modifier = Modifier
+                    .statusBarsPadding()
+                    .padding(end = 16.dp, top = 10.dp)
+                    .align(Alignment.TopEnd)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.pro_badge_active),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF000000)
+                    )
+                }
+            }
+        } else if (uiState.hasDraftProFeatures) {
+            Surface(
+                onClick = { viewModel.showProPurchaseDialog() },
+                shape = CircleShape,
+                color = Color(0xFFFFB703),
+                modifier = Modifier
+                    .statusBarsPadding()
+                    .padding(end = 16.dp, top = 10.dp)
+                    .align(Alignment.TopEnd)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.pro_preview_badge),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF000000)
+                    )
                 }
             }
         }
@@ -524,7 +579,7 @@ fun AuraWallpaperScreen(
                                 .fillMaxWidth()
                                 .height(expandedBodyHeight)
                         ) {
-                            // Compact Icon + Short Label Navigation Tabs (Zero Truncation)
+                            // Compact Icon + Short Label Navigation Tabs
                             CompactNavigationTabs(
                                 selectedTab = uiState.selectedTab,
                                 onSelectTab = viewModel::selectTab
@@ -532,7 +587,7 @@ fun AuraWallpaperScreen(
 
                             Spacer(modifier = Modifier.height(6.dp))
 
-                            // Animated Scrollable Tab Content (Edge-to-Edge Carousels Ready)
+                            // Animated Scrollable Tab Content
                             AnimatedContent(
                                 targetState = uiState.selectedTab,
                                 transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(140)) },
@@ -554,6 +609,7 @@ fun AuraWallpaperScreen(
                                         SettingsTab.MOVEMENT -> MovementTabContent(uiState, viewModel)
                                         SettingsTab.STYLE -> StyleTabContent(uiState, viewModel)
                                         SettingsTab.ABOUT -> AboutTabContent(
+                                            isProUnlocked = uiState.isProUnlocked,
                                             onOpenUrl = { url ->
                                                 try {
                                                     context.startActivity(
@@ -578,14 +634,34 @@ fun AuraWallpaperScreen(
                     // Compact Pinned Bottom Bar for Primary CTA
                     CompactApplyBottomBar(
                         isExpanded = isSheetExpanded,
+                        hasProFeatures = uiState.hasDraftProFeatures,
+                        isProUnlocked = uiState.isProUnlocked,
+                        proPriceText = uiState.proPriceText,
                         onExpandControls = { isSheetExpanded = true },
                         onApply = {
-                            viewModel.persistNow()
-                            onApplyLiveWallpaper()
+                            viewModel.applyWallpaperToSystem {
+                                onApplyLiveWallpaper()
+                            }
                         }
                     )
                 }
             }
+        }
+
+        // PRO Purchase Dialog Modal
+        if (uiState.showProPurchaseDialog) {
+            ProPurchaseDialog(
+                priceText = uiState.proPriceText,
+                onBuy = {
+                    activity?.let { viewModel.buyPro(it) }
+                },
+                onRestore = {
+                    viewModel.restorePurchases()
+                },
+                onDismiss = {
+                    viewModel.dismissProPurchaseDialog()
+                }
+            )
         }
 
         SnackbarHost(
@@ -594,6 +670,132 @@ fun AuraWallpaperScreen(
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(horizontal = 16.dp, vertical = 72.dp)
+        )
+    }
+}
+
+@Composable
+private fun ProBadgeChip(modifier: Modifier = Modifier) {
+    Surface(
+        shape = CircleShape,
+        color = Color(0xFFFFB703),
+        modifier = modifier
+    ) {
+        Text(
+            text = stringResource(R.string.pro_badge_chip),
+            fontSize = 9.sp,
+            lineHeight = 11.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF000000),
+            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+        )
+    }
+}
+
+@Composable
+private fun ProPurchaseDialog(
+    priceText: String?,
+    onBuy: () -> Unit,
+    onRestore: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            Button(
+                onClick = onBuy,
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFFFB703),
+                    contentColor = Color(0xFF000000)
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = priceText?.let { stringResource(R.string.pro_btn_unlock_price, it) } ?: stringResource(R.string.pro_btn_unlock_one_time),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp
+                )
+            }
+        },
+        dismissButton = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(onClick = onRestore) {
+                    Text(
+                        text = stringResource(R.string.pro_btn_restore),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+                TextButton(onClick = onDismiss) {
+                    Text(
+                        text = stringResource(R.string.btn_cancel),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        },
+        icon = {
+            Surface(
+                shape = CircleShape,
+                color = Color(0xFFFFB703).copy(alpha = 0.2f),
+                modifier = Modifier.size(56.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(text = "✨", fontSize = 28.sp)
+                }
+            }
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.pro_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.padding(top = 8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.pro_unlock_description),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                ProFeatureItem(text = stringResource(R.string.pro_feature_models))
+                ProFeatureItem(text = stringResource(R.string.pro_feature_atmospheres))
+                ProFeatureItem(text = stringResource(R.string.pro_feature_elements))
+                ProFeatureItem(text = stringResource(R.string.pro_feature_palettes))
+            }
+        },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(24.dp)
+    )
+}
+
+@Composable
+private fun ProFeatureItem(text: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            modifier = Modifier.size(6.dp)
+        ) {}
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            fontWeight = FontWeight.Medium
         )
     }
 }
@@ -707,8 +909,14 @@ private fun CompactNavigationTabs(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
+                    val tabIconRes = when (tab) {
+                        SettingsTab.SCENE -> R.drawable.ic_flower_bouquet
+                        SettingsTab.MOVEMENT -> R.drawable.ic_motion
+                        SettingsTab.STYLE -> R.drawable.ic_palette
+                        SettingsTab.ABOUT -> R.drawable.ic_info
+                    }
                     Icon(
-                        painter = painterResource(tab.iconRes()),
+                        painter = painterResource(tabIconRes),
                         contentDescription = null,
                         tint = contentColor,
                         modifier = Modifier.size(17.dp)
@@ -733,9 +941,14 @@ private fun CompactNavigationTabs(
 @Composable
 private fun CompactApplyBottomBar(
     isExpanded: Boolean,
+    hasProFeatures: Boolean,
+    isProUnlocked: Boolean,
+    proPriceText: String?,
     onExpandControls: () -> Unit,
     onApply: () -> Unit
 ) {
+    val isUnpaidPro = hasProFeatures && !isProUnlocked
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -778,25 +991,29 @@ private fun CompactApplyBottomBar(
                 shape = CircleShape,
                 contentPadding = PaddingValues(horizontal = 18.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
+                    containerColor = if (isUnpaidPro) Color(0xFFFFB703) else MaterialTheme.colorScheme.primary,
+                    contentColor = if (isUnpaidPro) Color(0xFF000000) else MaterialTheme.colorScheme.onPrimary
                 ),
                 modifier = Modifier
                     .weight(1f)
                     .height(42.dp)
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_wallpaper),
+                    painter = painterResource(if (isUnpaidPro) R.drawable.ic_cube else R.drawable.ic_wallpaper),
                     contentDescription = null,
                     modifier = Modifier.size(17.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.btn_apply_wallpaper),
+                    text = if (isUnpaidPro) {
+                        proPriceText?.let { stringResource(R.string.pro_btn_unlock_price, it) } ?: stringResource(R.string.pro_btn_unlock_apply)
+                    } else {
+                        stringResource(R.string.btn_apply_wallpaper)
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
@@ -807,6 +1024,7 @@ private fun CompactApplyBottomBar(
 private fun IconOptionChip(
     option: FlowerModelChipOption,
     selected: Boolean,
+    isPro: Boolean,
     onClick: () -> Unit
 ) {
     val containerColor by animateColorAsState(
@@ -849,7 +1067,7 @@ private fun IconOptionChip(
         border = BorderStroke(if (selected) 1.5.dp else 1.dp, borderColor)
     ) {
         Row(
-            modifier = Modifier.padding(start = 10.dp, end = 14.dp, top = 7.dp, bottom = 7.dp),
+            modifier = Modifier.padding(start = 10.dp, end = 12.dp, top = 7.dp, bottom = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -866,6 +1084,10 @@ private fun IconOptionChip(
                 color = labelColor,
                 maxLines = 1
             )
+            if (isPro) {
+                Spacer(modifier = Modifier.width(6.dp))
+                ProBadgeChip()
+            }
         }
     }
 }
@@ -874,6 +1096,7 @@ private fun IconOptionChip(
 private fun VisualOptionChip(
     option: VisualChipOption,
     selected: Boolean,
+    isPro: Boolean,
     onClick: () -> Unit
 ) {
     val containerColor by animateColorAsState(
@@ -907,7 +1130,7 @@ private fun VisualOptionChip(
         border = BorderStroke(if (selected) 1.5.dp else 1.dp, borderColor)
     ) {
         Row(
-            modifier = Modifier.padding(start = 10.dp, end = 14.dp, top = 7.dp, bottom = 7.dp),
+            modifier = Modifier.padding(start = 10.dp, end = 12.dp, top = 7.dp, bottom = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -929,6 +1152,10 @@ private fun VisualOptionChip(
                 color = labelColor,
                 maxLines = 1
             )
+            if (isPro) {
+                Spacer(modifier = Modifier.width(6.dp))
+                ProBadgeChip()
+            }
         }
     }
 }
@@ -937,6 +1164,7 @@ private fun VisualOptionChip(
 private fun FlowerColorSwatch(
     option: FlowerSwatchOption,
     selected: Boolean,
+    isPro: Boolean,
     onClick: () -> Unit
 ) {
     val label = stringResource(option.labelRes)
@@ -997,6 +1225,12 @@ private fun FlowerColorSwatch(
                 )
             }
         }
+        if (isPro) {
+            ProBadgeChip(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+            )
+        }
     }
 }
 
@@ -1007,7 +1241,6 @@ private fun SceneTabContent(
 ) {
     Column {
         SectionHeader(stringResource(R.string.section_garden_elements))
-        // Edge-to-edge flower model selector carousel
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = 16.dp),
@@ -1017,6 +1250,7 @@ private fun SceneTabContent(
                 IconOptionChip(
                     option = option,
                     selected = uiState.activeFlowerId == option.id,
+                    isPro = ProPolicy.isFlowerPro(option.id),
                     onClick = { viewModel.selectFlowerModel(option.id) }
                 )
             }
@@ -1047,6 +1281,7 @@ private fun SceneTabContent(
                     title = elementTitle,
                     subtitle = stringResource(R.string.element_visibility_subtitle),
                     checked = element.visible,
+                    isPro = element.isPro,
                     onCheckedChange = { viewModel.setElementVisible(element.id, it) }
                 )
                 val sizeLabel = stringResource(
@@ -1084,6 +1319,7 @@ private fun SceneTabContent(
                 VisualOptionChip(
                     option = option,
                     selected = uiState.domePreset == option.id,
+                    isPro = ProPolicy.isDomePro(option.id),
                     onClick = { viewModel.setDomePreset(option.id) }
                 )
             }
@@ -1167,6 +1403,7 @@ private fun MovementTabContent(
                 title = stringResource(R.string.setting_auto_rotate_reverse_title),
                 subtitle = stringResource(R.string.setting_auto_rotate_reverse_subtitle),
                 checked = uiState.autoRotateReverse,
+                isPro = true,
                 onCheckedChange = { viewModel.setAutoRotateReverse(it) }
             )
         }
@@ -1219,6 +1456,7 @@ private fun StyleTabContent(
                 VisualOptionChip(
                     option = option,
                     selected = uiState.domePreset == option.id,
+                    isPro = ProPolicy.isDomePro(option.id),
                     onClick = { viewModel.setDomePreset(option.id) }
                 )
             }
@@ -1241,6 +1479,7 @@ private fun StyleTabContent(
                 FlowerColorSwatch(
                     option = swatch,
                     selected = uiState.flowerColor == swatch.id,
+                    isPro = ProPolicy.isFlowerColorPro(swatch.id),
                     onClick = { viewModel.setFlowerColor(swatch.id) }
                 )
             }
@@ -1258,6 +1497,7 @@ private fun StyleTabContent(
                 VisualOptionChip(
                     option = option,
                     selected = uiState.colorMode == option.id,
+                    isPro = ProPolicy.isColorModePro(option.id),
                     onClick = { viewModel.setColorMode(option.id) }
                 )
             }
@@ -1292,6 +1532,7 @@ private fun StyleTabContent(
 
 @Composable
 private fun AboutTabContent(
+    isProUnlocked: Boolean,
     onOpenUrl: (String) -> Unit
 ) {
     Column {
@@ -1337,6 +1578,21 @@ private fun AboutTabContent(
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
                         }
+                        if (isProUnlocked) {
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Surface(
+                                shape = CircleShape,
+                                color = Color(0xFFFFB703)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.pro_badge_active),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF000000),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
                     }
                     Text(
                         text = stringResource(R.string.about_dev_tagline),
@@ -1350,13 +1606,13 @@ private fun AboutTabContent(
 
             Text(
                 text = stringResource(R.string.about_dev_bio),
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            FilledTonalButton(
+            Button(
                 onClick = { onOpenUrl("https://dall-studio.web.app") },
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth()
@@ -1379,7 +1635,8 @@ private fun AboutTabContent(
                 onClick = { onOpenUrl("https://dall-studio.web.app") }
             )
             HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                modifier = Modifier.padding(vertical = 4.dp)
             )
             AboutLinkRow(
                 title = stringResource(R.string.about_link_playstore_title),
@@ -1387,7 +1644,8 @@ private fun AboutTabContent(
                 onClick = { onOpenUrl("https://play.google.com/store/apps/dev?id=7787263335758620240") }
             )
             HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                modifier = Modifier.padding(vertical = 4.dp)
             )
             AboutLinkRow(
                 title = stringResource(R.string.about_link_telegram_title),
@@ -1395,15 +1653,17 @@ private fun AboutTabContent(
                 onClick = { onOpenUrl("https://t.me/dall_studioficial") }
             )
             HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                modifier = Modifier.padding(vertical = 4.dp)
             )
             AboutLinkRow(
                 title = stringResource(R.string.about_link_facebook_title),
                 subtitle = stringResource(R.string.about_link_facebook_subtitle),
-                onClick = { onOpenUrl("https://www.facebook.com/share/1BJzrkAC1Q/") }
+                onClick = { onOpenUrl("https://facebook.com") }
             )
             HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                modifier = Modifier.padding(vertical = 4.dp)
             )
             AboutLinkRow(
                 title = stringResource(R.string.about_link_email_title),
@@ -1418,8 +1678,8 @@ private fun AboutTabContent(
         SettingsCard {
             Text(
                 text = stringResource(R.string.about_tech_title),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(4.dp))
@@ -1428,11 +1688,11 @@ private fun AboutTabContent(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.about_copyright),
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                color = MaterialTheme.colorScheme.outline
             )
         }
     }
@@ -1447,29 +1707,29 @@ private fun AboutLinkRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 10.dp, horizontal = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.primary
             )
         }
-        Text(
-            text = "↗",
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary
+        Icon(
+            painter = painterResource(R.drawable.ic_fullscreen),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            modifier = Modifier.size(16.dp)
         )
     }
 }
@@ -1482,36 +1742,46 @@ private fun SectionHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 2.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = title,
             style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
-            color = MaterialTheme.colorScheme.primary
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+            letterSpacing = 0.8.sp
         )
         if (trailingBadge != null) {
-            Text(
-                text = trailingBadge,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh
+            ) {
+                Text(
+                    text = trailingBadge,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
+private fun SettingsCard(
+    content: @Composable (ColumnScope.() -> Unit)
+) {
     Card(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        border = BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
@@ -1530,7 +1800,8 @@ private fun SwitchSettingRow(
     title: String,
     subtitle: String,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
+    isPro: Boolean = false
 ) {
     Row(
         modifier = Modifier
@@ -1544,12 +1815,18 @@ private fun SwitchSettingRow(
                 .weight(1f)
                 .padding(end = 12.dp)
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (isPro) {
+                    Spacer(modifier = Modifier.width(6.dp))
+                    ProBadgeChip()
+                }
+            }
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
@@ -1601,9 +1878,9 @@ private fun SliderSettingRow(
             }
         }
         Slider(
-            value = value.coerceIn(valueRange.start, valueRange.endInclusive),
-            onValueChange = onValueChange,
+            value = value,
             valueRange = valueRange,
+            onValueChange = onValueChange,
             modifier = Modifier.fillMaxWidth()
         )
     }

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- =================================================================== -->
+    <!-- App & Wallpaper Metadata                                            -->
+    <!-- =================================================================== -->
+    <string name="wallpaper_label">Bloom 3D • ライブ壁紙</string>
+    <string name="wallpaper_description">花、コケ、カスタマイズ可能な雰囲気、水平回転、垂直傾斜を備えたインタラクティブな3Dライブ壁紙です。</string>
+
+    <!-- =================================================================== -->
+    <!-- Navigation Tabs                                                     -->
+    <!-- =================================================================== -->
+    <string name="tab_scene">シーン</string>
+    <string name="tab_movement">物理効果</string>
+    <string name="tab_style">スタイル</string>
+    <string name="tab_about">情報</string>
+
+    <!-- =================================================================== -->
+    <!-- Viewport Overlay, Bottom Sheet & Feedback Messages                  -->
+    <!-- =================================================================== -->
+    <string name="hint_gesture_controls">↔ 回転   •   ↕ 傾ける</string>
+    <string name="sheet_handle_expand_hint">スワイプまたはタップしてカスタマイズ</string>
+    <string name="btn_settings">設定</string>
+    <string name="btn_apply_wallpaper">壁紙に設定する</string>
+    <string name="cd_fullscreen_preview">全画面プレビュー</string>
+    <string name="cd_show_controls">コントロールパネルを表示</string>
+    <string name="cd_recenter_view">3Dビューを中央に戻す</string>
+    <string name="cd_collapse_controls">コントロールを折りたたむ</string>
+    <string name="cd_expand_controls">コントロールを展開</string>
+    <string name="msg_view_centered">視点を中央に戻しました</string>
+    <string name="msg_link_open_error">リンクを開けませんでした</string>
+    <string name="msg_wallpaper_fallback">設定 → 壁紙 → ライブ壁紙 → Bloom 3Dを開いてください</string>
+
+    <!-- =================================================================== -->
+    <!-- Section Headers                                                     -->
+    <!-- =================================================================== -->
+    <string name="section_garden_elements">庭の要素</string>
+    <string name="section_dome_atmosphere">ドームの雰囲気</string>
+    <string name="section_camera_framing">カメラアングル</string>
+    <string name="section_horizontal_rotation">左右の回転</string>
+    <string name="section_vertical_tilt">上下の傾き</string>
+    <string name="section_flower_color">花の色</string>
+    <string name="section_color_profile">3Dカラープロファイル</string>
+    <string name="section_lighting_theme">ライティング＆テーマ</string>
+    <string name="section_developer">開発者</string>
+    <string name="section_links_contact">リンク＆お問い合わせ</string>
+    <string name="section_app_tech">アプリの技術情報</string>
+
+    <!-- =================================================================== -->
+    <!-- Garden Elements & Flower Models                                     -->
+    <!-- =================================================================== -->
+    <string name="element_flores">花</string>
+    <string name="element_rose">3Dバラ</string>
+    <string name="element_tulip">チューリップ</string>
+    <string name="element_lilies">ユリ</string>
+    <string name="element_orchids">ラン</string>
+    <string name="element_moss">コケとグランドカバー</string>
+    <string name="element_wildflowers">野草の花</string>
+    <string name="element_mushrooms">キノコ</string>
+    <string name="element_visibility_subtitle">シーンでの表示・非表示</string>
+
+    <string name="size_flores">花のエレメントサイズ</string>
+    <string name="size_rose">バラのサイズ</string>
+    <string name="size_tulip">チューリップのサイズ</string>
+    <string name="size_lilies">ユリのサイズ</string>
+    <string name="size_orchids">ランのサイズ</string>
+    <string name="size_moss">コケのサイズ</string>
+    <string name="size_wildflowers">野草のサイズ</string>
+    <string name="size_mushrooms">キノコのサイズ</string>
+    <string name="size_default">サイズ</string>
+
+    <!-- =================================================================== -->
+    <!-- Dome Atmospheres                                                    -->
+    <!-- =================================================================== -->
+    <string name="dome_meadow_bokeh">ボケガーデン</string>
+    <string name="dome_golden_sunset">夕焼け</string>
+    <string name="dome_starry_night">幻想的な夜</string>
+    <string name="dome_spring_sky">澄んだ朝</string>
+    <string name="dome_pastel_dream">パステルミスト</string>
+
+    <!-- =================================================================== -->
+    <!-- Flower Colors                                                       -->
+    <!-- =================================================================== -->
+    <string name="color_multicolor">マルチカラー</string>
+    <string name="color_red">レッド</string>
+    <string name="color_pink">ピンク</string>
+    <string name="color_yellow">イエロー</string>
+    <string name="color_white">ホワイト</string>
+    <string name="color_blue">ブルー</string>
+    <string name="color_purple">パープル</string>
+
+    <!-- =================================================================== -->
+    <!-- 3D Color Profiles                                                   -->
+    <!-- =================================================================== -->
+    <string name="profile_natural">ナチュラル</string>
+    <string name="profile_vibrant">ビビッド</string>
+    <string name="profile_pastel">ソフトパステル</string>
+    <string name="profile_mono_amoled">モノクローム</string>
+    <string name="profile_warm_gold">ウォームゴールド</string>
+
+    <!-- =================================================================== -->
+    <!-- Camera Framing Controls                                             -->
+    <!-- =================================================================== -->
+    <string name="setting_camera_zoom">カメラズーム</string>
+    <string name="setting_scene_scale">シーンのスケール</string>
+    <string name="setting_focus_height">フォーカスの高さ</string>
+
+    <!-- =================================================================== -->
+    <!-- Physics & Motion Controls                                           -->
+    <!-- =================================================================== -->
+    <string name="setting_launcher_swipe_title">ホームスワイプで回転</string>
+    <string name="setting_launcher_swipe_subtitle">ホーム画面切り替え時に滑らかに回転します</string>
+    <string name="setting_touch_yaw_sensitivity">タッチ回転感度</string>
+    <string name="setting_auto_rotate_title">連続自動回転</string>
+    <string name="setting_auto_rotate_subtitle">リアルタイムで滑らかな定速回転</string>
+    <string name="setting_auto_rotate_speed">回転速度</string>
+    <string name="setting_auto_rotate_reverse_title">回転方向を反転</string>
+    <string name="setting_auto_rotate_reverse_subtitle">時計回りと反時計回りを切り替えます</string>
+    <string name="setting_touch_tilt_title">垂直タッチ傾斜</string>
+    <string name="setting_touch_tilt_subtitle">指をスライドさせて上下に傾けます</string>
+    <string name="setting_touch_tilt_sensitivity">傾き感度</string>
+    <string name="setting_default_pitch">基本の垂直角度</string>
+
+    <!-- =================================================================== -->
+    <!-- Lighting & Theme Controls                                           -->
+    <!-- =================================================================== -->
+    <string name="setting_light_intensity">3D露出 / 明るさ</string>
+    <string name="setting_dynamic_theme_title">Material Youダイナミックテーマ</string>
+    <string name="setting_dynamic_theme_subtitle">ダークM3コントロールをAndroidのカラーパレットに適用</string>
+
+    <!-- =================================================================== -->
+    <!-- About & Developer                                                   -->
+    <!-- =================================================================== -->
+    <string name="about_dev_tagline">Androidマルチデバイス＆UI/UXデザイン</string>
+    <string name="about_dev_bio">Androidマルチデバイス（Mobile、TV、Auto、Watch）開発ポートフォリオ＆インタラクティブUI/UXデザイン。</string>
+    <string name="about_visit_website">dall-studio.web.appを開く</string>
+    <string name="about_link_portfolio_title">Webポートフォリオ</string>
+    <string name="about_link_playstore_subtitle">DallStudioのアプリをもっと見る</string>
+    <string name="about_link_facebook_subtitle">DallStudio公式ページ</string>
+    <string name="about_link_email_title">お問い合わせメール</string>
+    <string name="about_tech_summary">Jetpack Compose • Material 3 &amp; Material You • OpenGL ES 2.0 (4x MSAA) • 壁紙非表示時は描画一時停止。</string>
+    <string name="about_copyright">© DallStudio • All rights reserved.</string>
+
+    <!-- =================================================================== -->
+    <!-- PRO & Billing                                                       -->
+    <!-- =================================================================== -->
+    <string name="pro_badge_active">👑 PROアクティブ</string>
+    <string name="pro_badge_chip">PRO</string>
+    <string name="pro_preview_badge">✨ PROプレビュー</string>
+    <string name="pro_title">Bloom 3D PRO</string>
+    <string name="pro_unlock_description">一度の購入で永久にすべての植物コンテンツを解放できます：</string>
+    <string name="pro_feature_models">🌷 限定3Dモデル：3Dバラ、ユリ、ラン</string>
+    <string name="pro_feature_atmospheres">🌌 幻想的な雰囲気：幻想的な夜、夕焼け、パステルミスト</string>
+    <string name="pro_feature_elements">🍄 庭のエレメント：3Dキノコ＆逆回転機能</string>
+    <string name="pro_feature_palettes">🎨 ホワイト、ブルー、パープルカラーパレット＆3Dプロファイル</string>
+    <string name="pro_btn_unlock_price">PROを解放 • %1$s</string>
+    <string name="pro_btn_unlock_one_time">PROを解放（買い切り）</string>
+    <string name="pro_btn_unlock_apply">適用するためにPROを解放</string>
+    <string name="pro_btn_restore">購入を復元</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="skin_label_original">オリジナル</string>
+    <string name="skin_label_realistic">リアリスティック</string>
+
+    <string name="msg_pro_debug_unlocked">テストモード：ローカルテスト用にPROが解放されました。</string>
+    <string name="msg_pro_connecting_retry">Google Playストアに接続中… 数秒後にもう一度お試しください。</string>
+    <string name="msg_pro_purchase_failed">購入を完了できませんでした：%1$s</string>
+    <string name="msg_pro_purchase_success">ありがとうございます！Bloom 3D PROの解放に成功しました。</string>
+    <string name="msg_pro_debug_restored">テストモード：ローカルで購入が復元されました。</string>
+    <string name="msg_pro_connecting">Google Playストアに接続中…</string>
+    <string name="msg_pro_restore_success">購入の復元に成功しました！</string>
+    <string name="msg_pro_restore_none">アカウントに過去の購入履歴が見つかりませんでした。</string>
+    <string name="msg_pro_restore_error">購入の復元エラー：%1$s</string>
+</resources>

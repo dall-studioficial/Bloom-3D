@@ -1,17 +1,22 @@
 package com.dallstudio.wallpapers3d.ui
 
+import android.app.Activity
 import android.app.Application
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.dallstudio.wallpapers3d.R
 import com.dallstudio.wallpapers3d.gl.SceneRenderer
+import com.dallstudio.wallpapers3d.model.ProPolicy
 import com.dallstudio.wallpapers3d.model.SceneConfig
 import com.dallstudio.wallpapers3d.model.SceneRepository
+import com.dallstudio.wallpapers3d.pro.ProManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
-
-import androidx.annotation.StringRes
-import com.dallstudio.wallpapers3d.R
+import kotlinx.coroutines.launch
 
 enum class SettingsTab(@param:StringRes val titleRes: Int) {
     SCENE(R.string.tab_scene),
@@ -24,7 +29,8 @@ data class SceneElementUi(
     val id: String,
     val displayName: String,
     val visible: Boolean,
-    val scale: Float
+    val scale: Float,
+    val isPro: Boolean = false
 )
 
 data class WallpaperUiState(
@@ -47,27 +53,111 @@ data class WallpaperUiState(
     val flowerColor: String = "multicolor",
     val colorMode: String = "natural",
     val lightIntensity: Float = 1.15f,
-    val dynamicM3Theme: Boolean = true
+    val dynamicM3Theme: Boolean = true,
+
+    // PRO & Billing State
+    val isProUnlocked: Boolean = false,
+    val hasDraftProFeatures: Boolean = false,
+    val proPriceText: String? = null,
+    val showProPurchaseDialog: Boolean = false,
+    val toastMessage: String? = null
 )
 
 class WallpaperViewModel(application: Application) : AndroidViewModel(application) {
 
-    private var config: SceneConfig = SceneRepository.getConfig(application)
+    private val proManager = ProManager.getInstance(application)
+    private var draftConfig: SceneConfig = SceneRepository.getConfig(application)
     private var rendererRef: SceneRenderer? = null
 
-    private val _uiState = MutableStateFlow(config.toUiState(SettingsTab.SCENE))
+    private val _uiState = MutableStateFlow(draftConfig.toUiState(SettingsTab.SCENE))
     val uiState: StateFlow<WallpaperUiState> = _uiState.asStateFlow()
+
+    init {
+        refreshProState()
+
+        // Collect Pro purchase state changes
+        viewModelScope.launch {
+            proManager.isProUnlocked.collectLatest { isUnlocked ->
+                _uiState.update {
+                    it.copy(
+                        isProUnlocked = isUnlocked,
+                        showProPurchaseDialog = if (isUnlocked) false else it.showProPurchaseDialog
+                    )
+                }
+                if (!isUnlocked && ProPolicy.hasProFeatures(draftConfig)) {
+                    draftConfig = ProPolicy.sanitizeForFreeUser(draftConfig)
+                    SceneRepository.saveConfig(getApplication(), draftConfig)
+                }
+                updateUiState()
+            }
+        }
+
+        // Collect Pro price changes from Google Play
+        viewModelScope.launch {
+            proManager.proPrice.collectLatest { price ->
+                _uiState.update { it.copy(proPriceText = price) }
+            }
+        }
+
+        // Collect user notifications (e.g. Purchase success, error)
+        viewModelScope.launch {
+            proManager.userMessage.collectLatest { msg ->
+                _uiState.update { it.copy(toastMessage = msg) }
+            }
+        }
+    }
 
     fun attachRenderer(renderer: SceneRenderer?) {
         rendererRef = renderer
-        renderer?.notifyConfigChanged()
+        renderer?.setPreviewConfig(draftConfig)
     }
 
     fun reloadFromDisk() {
-        config = SceneRepository.getConfig(getApplication())
-        val currentTab = _uiState.value.selectedTab
-        _uiState.value = config.toUiState(currentTab)
-        rendererRef?.notifyConfigChanged()
+        draftConfig = SceneRepository.getConfig(getApplication())
+        updateUiState()
+        rendererRef?.setPreviewConfig(draftConfig)
+    }
+
+    fun clearToastMessage() {
+        _uiState.update { it.copy(toastMessage = null) }
+    }
+
+    fun showProPurchaseDialog() {
+        _uiState.update { it.copy(showProPurchaseDialog = true) }
+    }
+
+    fun dismissProPurchaseDialog() {
+        _uiState.update { it.copy(showProPurchaseDialog = false) }
+    }
+
+    fun buyPro(activity: Activity) {
+        proManager.launchPurchaseFlow(activity)
+    }
+
+    fun restorePurchases() {
+        proManager.restorePurchases()
+    }
+
+    fun refreshProState() {
+        proManager.queryExistingPurchases()
+    }
+
+    /**
+     * Applies the current draft configuration to the active live wallpaper.
+     * If user is not PRO and configuration contains PRO features, prompts to unlock PRO.
+     */
+    fun applyWallpaperToSystem(onSuccess: () -> Unit) {
+        val isPro = _uiState.value.isProUnlocked
+        val hasPro = ProPolicy.hasProFeatures(draftConfig)
+
+        if (hasPro && !isPro) {
+            _uiState.update { it.copy(showProPurchaseDialog = true) }
+        } else {
+            // Save config to disk for LiveWallpaperService
+            SceneRepository.saveConfig(getApplication(), draftConfig)
+            rendererRef?.notifyConfigChanged()
+            onSuccess()
+        }
     }
 
     fun selectTab(tab: SettingsTab) {
@@ -80,7 +170,7 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
         val isLirios = flowerId == SceneRepository.ID_LIRIOS
         val isOrquidea = flowerId == SceneRepository.ID_ORQUIDEA
         val isFlores = !isRose && !isTulip && !isLirios && !isOrquidea
-        mutateConfig {
+        mutateDraftConfig {
             models.firstOrNull { it.id == SceneRepository.ID_FLORES }?.visible = isFlores
             models.firstOrNull { it.id == SceneRepository.ID_ROSE_STEM }?.visible = false
             models.firstOrNull { it.id == SceneRepository.ID_ROSE_PETALS }?.visible = isRose
@@ -91,17 +181,21 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun selectFlowerSkin(skinPath: String) {
-        mutateConfig {
+        mutateDraftConfig {
             val flores = models.firstOrNull { it.id == SceneRepository.ID_FLORES }
             if (flores != null) {
-                val label = if (skinPath == SceneRepository.SKIN_FLOWER_CLASSIC) "Original" else "Realista"
+                val label = if (skinPath == SceneRepository.SKIN_FLOWER_CLASSIC) {
+                    getApplication<Application>().getString(R.string.skin_label_original)
+                } else {
+                    getApplication<Application>().getString(R.string.skin_label_realistic)
+                }
                 flores.addOrSelectSkin(label, skinPath, true)
             }
         }
     }
 
     fun setElementVisible(elementId: String, visible: Boolean) {
-        mutateConfig {
+        mutateDraftConfig {
             if (elementId == SceneRepository.ID_ROSE_PETALS) {
                 models.firstOrNull { it.id == SceneRepository.ID_ROSE_STEM }?.visible = false
                 models.firstOrNull { it.id == SceneRepository.ID_ROSE_PETALS }?.visible = visible
@@ -113,7 +207,7 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setElementScale(elementId: String, scale: Float) {
         val clamped = scale.coerceIn(0.50f, 2.00f)
-        mutateConfig {
+        mutateDraftConfig {
             if (elementId == SceneRepository.ID_ROSE_PETALS) {
                 models.firstOrNull { it.id == SceneRepository.ID_ROSE_STEM }?.scale = clamped
                 models.firstOrNull { it.id == SceneRepository.ID_ROSE_PETALS }?.scale = clamped
@@ -123,84 +217,100 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun setCameraZoom(zoom: Float) = mutateConfig {
+    fun setCameraZoom(zoom: Float) = mutateDraftConfig {
         cameraZoom = zoom.coerceIn(1.0f, 60.0f)
     }
 
-    fun setGlobalScale(scale: Float) = mutateConfig {
+    fun setGlobalScale(scale: Float) = mutateDraftConfig {
         globalScale = scale.coerceIn(1.0f, 5.0f)
     }
 
-    fun setTargetYOffset(offset: Float) = mutateConfig {
+    fun setTargetYOffset(offset: Float) = mutateDraftConfig {
         targetYOffset = offset.coerceIn(-1.0f, 1.0f)
     }
 
-    fun setLauncherSwipeEnabled(enabled: Boolean) = mutateConfig {
+    fun setLauncherSwipeEnabled(enabled: Boolean) = mutateDraftConfig {
         launcherSwipeEnabled = enabled
     }
 
-    fun setTouchYawSensitivity(value: Float) = mutateConfig {
+    fun setTouchYawSensitivity(value: Float) = mutateDraftConfig {
         touchYawSensitivity = value.coerceIn(0.2f, 2.5f)
     }
 
-    fun setAutoRotateEnabled(enabled: Boolean) = mutateConfig {
+    fun setAutoRotateEnabled(enabled: Boolean) = mutateDraftConfig {
         autoRotateEnabled = enabled
     }
 
-    fun setAutoRotateSpeed(speed: Float) = mutateConfig {
+    fun setAutoRotateSpeed(speed: Float) = mutateDraftConfig {
         autoRotateSpeed = speed.coerceIn(0.0f, 2.0f)
     }
 
-    fun setAutoRotateReverse(reverse: Boolean) = mutateConfig {
+    fun setAutoRotateReverse(reverse: Boolean) = mutateDraftConfig {
         autoRotateReverse = reverse
     }
 
-    fun setTouchTiltEnabled(enabled: Boolean) = mutateConfig {
+    fun setTouchTiltEnabled(enabled: Boolean) = mutateDraftConfig {
         touchTiltEnabled = enabled
     }
 
-    fun setTouchTiltSensitivity(value: Float) = mutateConfig {
+    fun setTouchTiltSensitivity(value: Float) = mutateDraftConfig {
         touchTiltSensitivity = value.coerceIn(0.2f, 2.5f)
     }
 
-    fun setDefaultPitchDeg(deg: Float) = mutateConfig {
+    fun setDefaultPitchDeg(deg: Float) = mutateDraftConfig {
         defaultPitchDeg = deg.coerceIn(-14.0f, 78.0f)
     }
 
-    fun setDomePreset(preset: String) = mutateConfig {
+    fun setDomePreset(preset: String) = mutateDraftConfig {
         domePreset = preset
     }
 
-    fun setFlowerColor(color: String) = mutateConfig {
+    fun setFlowerColor(color: String) = mutateDraftConfig {
         flowerColor = color
     }
 
-    fun setColorMode(mode: String) = mutateConfig {
+    fun setColorMode(mode: String) = mutateDraftConfig {
         colorMode = mode
     }
 
-    fun setLightIntensity(intensity: Float) = mutateConfig {
+    fun setLightIntensity(intensity: Float) = mutateDraftConfig {
         lightIntensity = intensity.coerceIn(0.50f, 2.00f)
     }
 
-    fun setDynamicM3Theme(enabled: Boolean) = mutateConfig {
+    fun setDynamicM3Theme(enabled: Boolean) = mutateDraftConfig {
         dynamicM3Theme = enabled
     }
 
-    fun persistNow() {
-        SceneRepository.saveConfig(getApplication(), config)
-        rendererRef?.notifyConfigChanged()
+    private fun mutateDraftConfig(block: SceneConfig.() -> Unit) {
+        draftConfig.block()
+        updateUiState()
+        rendererRef?.setPreviewConfig(draftConfig)
     }
 
-    private fun mutateConfig(block: SceneConfig.() -> Unit) {
-        config.block()
-        SceneRepository.saveConfig(getApplication(), config)
-        rendererRef?.notifyConfigChanged()
+    private fun updateUiState() {
         val currentTab = _uiState.value.selectedTab
-        _uiState.value = config.toUiState(currentTab)
+        val isPro = _uiState.value.isProUnlocked
+        val priceText = _uiState.value.proPriceText
+        val showDialog = _uiState.value.showProPurchaseDialog
+        val toast = _uiState.value.toastMessage
+
+        val newState = draftConfig.toUiState(
+            tab = currentTab,
+            isProUnlocked = isPro,
+            proPriceText = priceText,
+            showProDialog = showDialog,
+            toast = toast
+        )
+        _uiState.value = newState
     }
 
-    private fun SceneConfig.toUiState(tab: SettingsTab): WallpaperUiState {
+    private fun SceneConfig.toUiState(
+        tab: SettingsTab,
+        isProUnlocked: Boolean = false,
+        proPriceText: String? = null,
+        showProDialog: Boolean = false,
+        toast: String? = null
+    ): WallpaperUiState {
         val activeFlower = when {
             models.firstOrNull { it.id == SceneRepository.ID_ROSE_PETALS }?.visible == true -> SceneRepository.ID_ROSE_PETALS
             models.firstOrNull { it.id == SceneRepository.ID_TULIPAN }?.visible == true -> SceneRepository.ID_TULIPAN
@@ -230,9 +340,13 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
                     id = it.id,
                     displayName = it.displayName,
                     visible = it.visible,
-                    scale = it.scale.coerceIn(0.50f, 2.00f)
+                    scale = it.scale.coerceIn(0.50f, 2.00f),
+                    isPro = ProPolicy.isFlowerPro(it.id) || ProPolicy.isElementPro(it.id)
                 )
             }
+
+        val hasProFeatures = ProPolicy.hasProFeatures(this)
+
         return WallpaperUiState(
             selectedTab = tab,
             activeFlowerId = activeFlower,
@@ -253,7 +367,12 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
             flowerColor = flowerColor ?: "multicolor",
             colorMode = colorMode ?: "natural",
             lightIntensity = lightIntensity.coerceIn(0.50f, 2.00f),
-            dynamicM3Theme = dynamicM3Theme
+            dynamicM3Theme = dynamicM3Theme,
+            isProUnlocked = isProUnlocked,
+            hasDraftProFeatures = hasProFeatures,
+            proPriceText = proPriceText,
+            showProPurchaseDialog = showProDialog,
+            toastMessage = toast
         )
     }
 }

@@ -6,14 +6,18 @@ plugins {
 
 android {
     namespace = "com.dallstudio.wallpapers3d"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.dallstudio.wallpapers3d"
         minSdk = 26
-        targetSdk = 36
-        versionCode = 27
-        versionName = "3.6.0"
+        targetSdk = 37
+        versionCode = 2
+        versionName = "1.2"
     }
 
     val releaseStoreFile = providers.environmentVariable("BLOOM_RELEASE_STORE_FILE").orNull
@@ -69,6 +73,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {
@@ -89,6 +94,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.play.billing.ktx)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
