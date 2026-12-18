@@ -138,7 +138,7 @@
     <!-- About & Developer                                                   -->
     <!-- =================================================================== -->
     <string name="about_dev_name" translatable="false">DallStudio</string>
-    <string name="about_app_version" translatable="false">v3.6.0</string>
+    <string name="about_app_version" translatable="false">v%1$s</string>
     <string name="about_dev_tagline">Android MultiDevice &amp; UI/UX Design</string>
     <string name="about_dev_bio">Android MultiDevice development portfolio (Mobile, TV, Auto, Watch) and interactive UI/UX design.</string>
     <string name="about_visit_website">Visit dall-studio.web.app</string>
