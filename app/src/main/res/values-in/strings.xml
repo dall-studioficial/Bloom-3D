@@ -71,6 +71,7 @@
     <!-- =================================================================== -->
     <!-- Dome Atmospheres                                                    -->
     <!-- =================================================================== -->
+    <string name="dome_auto_time_of_day">Otomatis (Waktu)</string>
     <string name="dome_meadow_bokeh">Taman Bokeh</string>
     <string name="dome_golden_sunset">Matahari Terbenam</string>
     <string name="dome_starry_night">Malam Ajaib</string>
@@ -123,6 +124,8 @@
     <string name="setting_touch_tilt_subtitle">Miringkan ke atas dan bawah dengan menggeser jari Anda</string>
     <string name="setting_touch_tilt_sensitivity">Sensitivitas kemiringan</string>
     <string name="setting_default_pitch">Sudut vertikal dasar</string>
+    <string name="setting_gyro_parallax">Paralaks Giroskop</string>
+    <string name="setting_gyro_parallax_desc">Miringkan ponsel untuk menggeser sudut 3D</string>
 
     <!-- =================================================================== -->
     <!-- Lighting & Theme Controls                                           -->

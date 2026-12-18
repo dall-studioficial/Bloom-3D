@@ -155,6 +155,11 @@ private val FlowerModelOptions = listOf(
 
 private val DomePresetOptions = listOf(
     VisualChipOption(
+        id = "auto_time_of_day",
+        labelRes = R.string.dome_auto_time_of_day,
+        colors = listOf(Color(0xFF00B0FF), Color(0xFFFFAB40))
+    ),
+    VisualChipOption(
         id = "meadow_bokeh",
         labelRes = R.string.dome_meadow_bokeh,
         colors = listOf(Color(0xFF5E9C54), Color(0xFFC7E298))
@@ -1337,11 +1342,23 @@ private fun SceneTabContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(DomePresetOptions, key = { it.id }) { option ->
+                val isSelected = if (option.id == "auto_time_of_day") {
+                    uiState.autoTimeOfDayDome
+                } else {
+                    !uiState.autoTimeOfDayDome && uiState.domePreset == option.id
+                }
                 VisualOptionChip(
                     option = option,
-                    selected = uiState.domePreset == option.id,
+                    selected = isSelected,
                     isPro = ProPolicy.isDomePro(option.id),
-                    onClick = { viewModel.setDomePreset(option.id) }
+                    onClick = {
+                        if (option.id == "auto_time_of_day") {
+                            viewModel.setAutoTimeOfDayDome(true)
+                        } else {
+                            viewModel.setAutoTimeOfDayDome(false)
+                            viewModel.setDomePreset(option.id)
+                        }
+                    }
                 )
             }
         }
@@ -1459,6 +1476,31 @@ private fun MovementTabContent(
             )
         }
     }
+
+    Column {
+        SectionHeader(stringResource(R.string.setting_gyro_parallax))
+        SettingsCard {
+            SwitchSettingRow(
+                title = stringResource(R.string.setting_gyro_parallax),
+                subtitle = stringResource(R.string.setting_gyro_parallax_desc),
+                checked = uiState.gyroParallaxEnabled,
+                onCheckedChange = { viewModel.setGyroParallaxEnabled(it) }
+            )
+            if (uiState.gyroParallaxEnabled) {
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+                SliderSettingRow(
+                    title = stringResource(R.string.setting_touch_tilt_sensitivity),
+                    valueLabel = String.format(Locale.US, "%.1fx", uiState.gyroSensitivity),
+                    value = uiState.gyroSensitivity,
+                    valueRange = 0.2f..2.5f,
+                    onValueChange = { viewModel.setGyroSensitivity(it) }
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -1474,11 +1516,23 @@ private fun StyleTabContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(DomePresetOptions, key = { it.id }) { option ->
+                val isSelected = if (option.id == "auto_time_of_day") {
+                    uiState.autoTimeOfDayDome
+                } else {
+                    !uiState.autoTimeOfDayDome && uiState.domePreset == option.id
+                }
                 VisualOptionChip(
                     option = option,
-                    selected = uiState.domePreset == option.id,
+                    selected = isSelected,
                     isPro = ProPolicy.isDomePro(option.id),
-                    onClick = { viewModel.setDomePreset(option.id) }
+                    onClick = {
+                        if (option.id == "auto_time_of_day") {
+                            viewModel.setAutoTimeOfDayDome(true)
+                        } else {
+                            viewModel.setAutoTimeOfDayDome(false)
+                            viewModel.setDomePreset(option.id)
+                        }
+                    }
                 )
             }
         }

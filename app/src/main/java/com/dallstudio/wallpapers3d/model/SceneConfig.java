@@ -23,6 +23,13 @@ public class SceneConfig {
     public float touchTiltSensitivity = 1.0f;
     public float defaultPitchDeg = 18.0f;
 
+    // Motion & Parallax Sensors
+    public boolean gyroParallaxEnabled = true;
+    public float gyroSensitivity = 1.0f;
+
+    // Automatic Time of Day Climate
+    public boolean autoTimeOfDayDome = false;
+
     // Camera Zoom (0.20x .. 60.0x logarithmic!), Global Uniform Scale & Vertical Focus
     public float cameraZoom = 1.0f;
     public float globalScale = 1.0f;
@@ -55,6 +62,10 @@ public class SceneConfig {
         c.touchTiltEnabled = touchTiltEnabled;
         c.touchTiltSensitivity = touchTiltSensitivity;
         c.defaultPitchDeg = defaultPitchDeg;
+
+        c.gyroParallaxEnabled = gyroParallaxEnabled;
+        c.gyroSensitivity = gyroSensitivity;
+        c.autoTimeOfDayDome = autoTimeOfDayDome;
 
         c.cameraZoom = cameraZoom;
         c.globalScale = globalScale;
@@ -94,6 +105,10 @@ public class SceneConfig {
         o.put("touchTiltSensitivity", (double) touchTiltSensitivity);
         o.put("defaultPitchDeg", (double) defaultPitchDeg);
 
+        o.put("gyroParallaxEnabled", gyroParallaxEnabled);
+        o.put("gyroSensitivity", (double) gyroSensitivity);
+        o.put("autoTimeOfDayDome", autoTimeOfDayDome);
+
         o.put("cameraZoom", (double) cameraZoom);
         o.put("globalScale", (double) globalScale);
         o.put("targetYOffset", (double) targetYOffset);
@@ -129,6 +144,10 @@ public class SceneConfig {
         c.touchTiltEnabled = o.optBoolean("touchTiltEnabled", true);
         c.touchTiltSensitivity = (float) o.optDouble("touchTiltSensitivity", 1.0);
         c.defaultPitchDeg = (float) o.optDouble("defaultPitchDeg", 18.0);
+
+        c.gyroParallaxEnabled = o.optBoolean("gyroParallaxEnabled", true);
+        c.gyroSensitivity = (float) o.optDouble("gyroSensitivity", 1.0);
+        c.autoTimeOfDayDome = o.optBoolean("autoTimeOfDayDome", false);
 
         c.cameraZoom = (float) o.optDouble("cameraZoom", 1.0);
         c.globalScale = (float) o.optDouble("globalScale", 1.0);

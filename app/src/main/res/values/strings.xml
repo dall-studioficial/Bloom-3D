@@ -74,6 +74,7 @@
     <!-- =================================================================== -->
     <!-- Dome Atmospheres                                                    -->
     <!-- =================================================================== -->
+    <string name="dome_auto_time_of_day">Auto (Time of Day)</string>
     <string name="dome_meadow_bokeh">Bokeh Garden</string>
     <string name="dome_golden_sunset">Sunset</string>
     <string name="dome_starry_night">Magic Night</string>
@@ -126,6 +127,8 @@
     <string name="setting_touch_tilt_subtitle">Tilt up and down by sliding your finger</string>
     <string name="setting_touch_tilt_sensitivity">Tilt sensitivity</string>
     <string name="setting_default_pitch">Base vertical angle</string>
+    <string name="setting_gyro_parallax">Gyroscope Parallax</string>
+    <string name="setting_gyro_parallax_desc">Tilt phone to subtly shift 3D perspective</string>
 
     <!-- =================================================================== -->
     <!-- Lighting & Theme Controls                                           -->

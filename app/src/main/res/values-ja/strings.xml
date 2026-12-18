@@ -71,6 +71,7 @@
     <!-- =================================================================== -->
     <!-- Dome Atmospheres                                                    -->
     <!-- =================================================================== -->
+    <string name="dome_auto_time_of_day">自動（時間帯）</string>
     <string name="dome_meadow_bokeh">ボケガーデン</string>
     <string name="dome_golden_sunset">夕焼け</string>
     <string name="dome_starry_night">幻想的な夜</string>
@@ -123,6 +124,8 @@
     <string name="setting_touch_tilt_subtitle">指をスライドさせて上下に傾けます</string>
     <string name="setting_touch_tilt_sensitivity">傾き感度</string>
     <string name="setting_default_pitch">基本の垂直角度</string>
+    <string name="setting_gyro_parallax">ジャイロ視差</string>
+    <string name="setting_gyro_parallax_desc">端末を傾けて3D視点を移動</string>
 
     <!-- =================================================================== -->
     <!-- Lighting & Theme Controls                                           -->

@@ -71,6 +71,7 @@
     <!-- =================================================================== -->
     <!-- Dome Atmospheres                                                    -->
     <!-- =================================================================== -->
+    <string name="dome_auto_time_of_day">자동 (시간대별)</string>
     <string name="dome_meadow_bokeh">보케 정원</string>
     <string name="dome_golden_sunset">노을</string>
     <string name="dome_starry_night">신비로운 밤</string>
@@ -123,6 +124,8 @@
     <string name="setting_touch_tilt_subtitle">손가락으로 드래그하여 위아래로 기울이기</string>
     <string name="setting_touch_tilt_sensitivity">기울기 감도</string>
     <string name="setting_default_pitch">기본 수직 각도</string>
+    <string name="setting_gyro_parallax">자이로스코프 시차</string>
+    <string name="setting_gyro_parallax_desc">기기를 기울여 3D 시점 이동</string>
 
     <!-- =================================================================== -->
     <!-- Lighting & Theme Controls                                           -->

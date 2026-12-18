@@ -91,11 +91,14 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
     private volatile float targetSheetCover = 0.0f;
     private float smoothedSheetCover = 0.0f;
 
+    private final GyroscopeObserver gyroObserver;
+
     private long lastFrameTimeNs = 0L;
     private long startTimeMs = 0L;
 
     public SceneRenderer(Context context) {
         this.appContext = context.getApplicationContext();
+        this.gyroObserver = new GyroscopeObserver(appContext);
         float d = appContext.getResources().getDisplayMetrics().density;
         if (d > 0.5f) {
             this.density = d;
@@ -104,6 +107,12 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
         if (this.config != null) {
             this.lastConfigAutoReverse = this.config.autoRotateReverse;
             this.autoRotateDir = this.config.autoRotateReverse ? -1f : 1f;
+        }
+    }
+
+    public void onPause() {
+        if (gyroObserver != null) {
+            gyroObserver.stop();
         }
     }
 
@@ -346,8 +355,21 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
         float targetLauncherYaw = cfg.launcherSwipeEnabled ? ((launcherOffsetNorm - 0.5f) * 130.0f) : 0f;
         smoothedLauncherYaw += (targetLauncherYaw - smoothedLauncherYaw) * Math.min(1f, dt * 10.0f);
 
+        // Gyroscope Motion Parallax
+        if (cfg.gyroParallaxEnabled) {
+            gyroObserver.start();
+            gyroObserver.update(dt, cfg.gyroSensitivity);
+        } else {
+            gyroObserver.stop();
+        }
+
+        float gyroPitch = cfg.gyroParallaxEnabled ? gyroObserver.getGyroPitchDeg() : 0f;
+        float gyroYaw = cfg.gyroParallaxEnabled ? gyroObserver.getGyroYawDeg() : 0f;
+
+        String effectiveDome = getEffectiveDomePreset(cfg);
+
         // 1. Clear & Draw Backdrop matched to active dome atmosphere
-        drawBackground(cfg.domePreset);
+        drawBackground(effectiveDome);
 
         // 2. Load meshes & calculate combined framing bounds of all visible models centered at (0,0,0)
         float combinedMaxHeight = 0f;
@@ -369,8 +391,8 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
         }
 
         // Compute orbital camera position from Yaw (left/right) and Pitch (up/down)
-        float totalYawDeg = userYawDeg + smoothedLauncherYaw + autoYawDeg;
-        float totalPitchDeg = clamp(cfg.defaultPitchDeg + (cfg.touchTiltEnabled ? pitchOffsetDeg : 0f), minPitch, maxPitch);
+        float totalYawDeg = userYawDeg + smoothedLauncherYaw + autoYawDeg + gyroYaw;
+        float totalPitchDeg = clamp(cfg.defaultPitchDeg + (cfg.touchTiltEnabled ? pitchOffsetDeg : 0f) + gyroPitch, minPitch, maxPitch);
 
         float zoom = clamp(Math.max(1.0f, cfg.cameraZoom) * previewZoomMultiplier, 1.0f, 120f);
         float baseTargetFactor = cfg.stayInsideDome ? 0.14f : 0.48f;
@@ -445,7 +467,7 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
             GLES20.glUniform3f(mCamPosLoc, camX, camY, camZ);
             GLES20.glUniform1f(mSceneExpLoc, baseLight);
             GLES20.glUniform1f(mTimeLoc, elapsedSec);
-            GLES20.glUniform1i(mDomeModeLoc, mapDomePreset(cfg.domePreset));
+            GLES20.glUniform1i(mDomeModeLoc, mapDomePreset(effectiveDome));
             GLES20.glUniform1i(mColorModeLoc, mapColorMode(cfg.colorMode));
             GLES20.glUniform2f(mGroundAoScalesLoc, flowerAoScale, hongosAoScale);
 
@@ -544,6 +566,23 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
                 mesh.draw(mPosAttr, mNormAttr, mUvAttr);
             }
         }
+    }
+
+    public static String getEffectiveDomePreset(SceneConfig cfg) {
+        if (cfg == null) return "meadow_bokeh";
+        if (cfg.autoTimeOfDayDome) {
+            int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+            if (hour >= 6 && hour < 12) {
+                return "spring_sky";     // Clear Morning (Mañana)
+            } else if (hour >= 12 && hour < 18) {
+                return "meadow_bokeh";   // Bokeh Garden (Tarde)
+            } else if (hour >= 18 && hour < 21) {
+                return "golden_sunset";  // Golden Sunset (Atardecer)
+            } else {
+                return "starry_night";   // Magic Night (Noche)
+            }
+        }
+        return cfg.domePreset != null ? cfg.domePreset : "meadow_bokeh";
     }
 
     private void drawBackground(String domePreset) {

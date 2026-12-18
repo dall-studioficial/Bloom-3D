@@ -49,6 +49,9 @@ data class WallpaperUiState(
     val touchTiltEnabled: Boolean = true,
     val touchTiltSensitivity: Float = 1.0f,
     val defaultPitchDeg: Float = 18.0f,
+    val gyroParallaxEnabled: Boolean = true,
+    val gyroSensitivity: Float = 1.0f,
+    val autoTimeOfDayDome: Boolean = false,
     val domePreset: String = "meadow_bokeh",
     val flowerColor: String = "multicolor",
     val colorMode: String = "natural",
@@ -239,6 +242,9 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setAutoRotateEnabled(enabled: Boolean) = mutateDraftConfig {
         autoRotateEnabled = enabled
+        if (enabled) {
+            gyroParallaxEnabled = false
+        }
     }
 
     fun setAutoRotateSpeed(speed: Float) = mutateDraftConfig {
@@ -259,6 +265,21 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setDefaultPitchDeg(deg: Float) = mutateDraftConfig {
         defaultPitchDeg = deg.coerceIn(-14.0f, 78.0f)
+    }
+
+    fun setGyroParallaxEnabled(enabled: Boolean) = mutateDraftConfig {
+        gyroParallaxEnabled = enabled
+        if (enabled) {
+            autoRotateEnabled = false
+        }
+    }
+
+    fun setGyroSensitivity(value: Float) = mutateDraftConfig {
+        gyroSensitivity = value.coerceIn(0.2f, 2.5f)
+    }
+
+    fun setAutoTimeOfDayDome(enabled: Boolean) = mutateDraftConfig {
+        autoTimeOfDayDome = enabled
     }
 
     fun setDomePreset(preset: String) = mutateDraftConfig {
@@ -363,6 +384,9 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
             touchTiltEnabled = touchTiltEnabled,
             touchTiltSensitivity = touchTiltSensitivity.coerceIn(0.2f, 2.5f),
             defaultPitchDeg = defaultPitchDeg.coerceIn(-14.0f, 78.0f),
+            gyroParallaxEnabled = gyroParallaxEnabled,
+            gyroSensitivity = gyroSensitivity.coerceIn(0.2f, 2.5f),
+            autoTimeOfDayDome = autoTimeOfDayDome,
             domePreset = domePreset ?: "meadow_bokeh",
             flowerColor = flowerColor ?: "multicolor",
             colorMode = colorMode ?: "natural",
