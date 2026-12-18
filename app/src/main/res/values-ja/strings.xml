@@ -76,6 +76,10 @@
     <string name="dome_starry_night">幻想的な夜</string>
     <string name="dome_spring_sky">澄んだ朝</string>
     <string name="dome_pastel_dream">パステルミスト</string>
+    <string name="dome_aurora_boreal">オーロラ</string>
+    <string name="dome_biolumi_forest">発光する森</string>
+    <string name="dome_crimson_dusk">クリムゾン夕焼け</string>
+    <string name="dome_distant_lightning">遠くの稲妻</string>
 
     <!-- =================================================================== -->
     <!-- Flower Colors                                                       -->

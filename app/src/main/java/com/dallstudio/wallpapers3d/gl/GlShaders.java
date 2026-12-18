@@ -193,12 +193,17 @@ public class GlShaders {
             "        float rXZ = sqrt(max(0.01, 1.0 - yB * yB));\n" +
             "        vec3 bDir = vec3(cos(ang) * rXZ, yB, sin(ang) * rXZ);\n" +
             "        float c = dot(dir, bDir);\n" +
-            "        if (mode == 2) {\n" +
-            "            // Nocturnal glowing fireflies\n" +
+            "        if (mode == 2 || mode == 7) {\n" +
+            "            // Nocturnal glowing fireflies & bioluminescent spores\n" +
             "            float core = smoothstep(0.9970, 0.9996, c);\n" +
             "            float halo = smoothstep(0.9860, 0.9990, c) * 0.28;\n" +
             "            float pulse = 0.50 + 0.50 * sin(time * (1.1 + fract(fi * 0.29) * 1.5) + fi * 2.3);\n" +
-            "            vec3 fCol = mix(vec3(0.56, 0.98, 0.44), vec3(1.00, 0.88, 0.38), fract(fi * 0.61));\n" +
+            "            vec3 fCol;\n" +
+            "            if (mode == 7) {\n" +
+            "                fCol = mix(vec3(0.20, 0.95, 0.85), vec3(0.92, 0.35, 0.90), fract(fi * 0.61));\n" +
+            "            } else {\n" +
+            "                fCol = mix(vec3(0.56, 0.98, 0.44), vec3(1.00, 0.88, 0.38), fract(fi * 0.61));\n" +
+            "            }\n" +
             "            acc += fCol * ((core + halo) * pulse * 0.85);\n" +
             "        } else {\n" +
             "            // Macro f/1.4 optical lens bokeh discs with soft outer rim\n" +
@@ -212,6 +217,10 @@ public class GlShaders {
             "                bCol = mix(vec3(1.00, 0.72, 0.36), vec3(1.00, 0.90, 0.64), fract(fi * 0.41));\n" +
             "            } else if (mode == 4) {\n" +
             "                bCol = mix(vec3(1.00, 0.88, 0.94), vec3(0.86, 0.94, 1.00), fract(fi * 0.47));\n" +
+            "            } else if (mode == 5) {\n" +
+            "                bCol = mix(vec3(0.24, 0.94, 0.76), vec3(0.58, 0.48, 0.98), fract(fi * 0.47));\n" +
+            "            } else if (mode == 8) {\n" +
+            "                bCol = mix(vec3(1.00, 0.45, 0.32), vec3(1.00, 0.82, 0.42), fract(fi * 0.41));\n" +
             "            } else {\n" +
             "                bCol = mix(vec3(0.98, 0.94, 0.68), vec3(0.72, 0.96, 0.72), fract(fi * 0.43));\n" +
             "            }\n" +
@@ -219,6 +228,16 @@ public class GlShaders {
             "        }\n" +
             "    }\n" +
             "    return acc * hMask;\n" +
+            "}\n" +
+            "\n" +
+            "vec3 evalLightningFlash(vec3 dir, float time) {\n" +
+            "    float hMask = smoothstep(0.05, 0.28, dir.y) * (1.0 - smoothstep(0.55, 0.90, dir.y));\n" +
+            "    if (hMask <= 0.001) return vec3(0.0);\n" +
+            "    float flashCycle = fract(time * 0.18);\n" +
+            "    float burst = smoothstep(0.94, 0.96, flashCycle) * (1.0 - smoothstep(0.96, 0.99, flashCycle));\n" +
+            "    float flicker = sin(time * 45.0) * 0.3 + 0.7;\n" +
+            "    vec3 flashCol = vec3(0.75, 0.85, 1.00);\n" +
+            "    return flashCol * burst * flicker * hMask * 0.75;\n" +
             "}\n" +
             "\n" +
             "vec3 evalSkyDome(vec3 dir, int mode, float time, float skyExp) {\n" +
@@ -333,6 +352,79 @@ public class GlShaders {
             "        col += vec3(1.00, 0.92, 0.95) * pow(sunDot, 6.0) * 0.24 * smoothstep(0.02, 0.18, h);\n" +
             "        col += evalBokehOrbs(dir, time, 4);\n" +
             "\n" +
+            "    } else if (mode == 5) {\n" +
+            "        // 5. AURORA BOREAL (Aurora Boreal Nocturna)\n" +
+            "        vec3 cGround = vec3(0.04, 0.09, 0.08);\n" +
+            "        vec3 cLow = vec3(0.06, 0.22, 0.28);\n" +
+            "        vec3 cMid = vec3(0.08, 0.12, 0.32);\n" +
+            "        vec3 cTop = vec3(0.02, 0.03, 0.14);\n" +
+            "        col = mix(cGround, cLow, smoothstep(0.0, 0.16, h));\n" +
+            "        col = mix(col, cMid, smoothstep(0.14, 0.52, h));\n" +
+            "        col = mix(col, cTop, smoothstep(0.48, 0.95, h));\n" +
+            "        float aurMask = smoothstep(0.12, 0.32, h) * (1.0 - smoothstep(0.60, 0.90, h));\n" +
+            "        float aurWave1 = sin(dir.x * 4.2 + dir.z * 3.1 + time * 0.22) * 0.5 + 0.5;\n" +
+            "        float aurWave2 = cos(dir.x * 2.8 - dir.z * 4.5 + time * 0.15) * 0.5 + 0.5;\n" +
+            "        float aurBand = exp(-pow((h - (0.32 + aurWave1 * 0.12)) * 11.0, 2.0));\n" +
+            "        vec3 aurCol = mix(vec3(0.08, 0.82, 0.55), vec3(0.45, 0.32, 0.92), aurWave2);\n" +
+            "        col += aurCol * (aurBand * aurMask * 0.45);\n" +
+            "        float starVis = smoothstep(0.06, 0.28, h);\n" +
+            "        if (starVis > 0.001) {\n" +
+            "            vec3 stars = evalStarLayer(dir, 50.0, time, 0.74) + evalStarLayer(dir, 92.0, time * 0.85, 0.80) * 0.70;\n" +
+            "            col += stars * starVis;\n" +
+            "        }\n" +
+            "        col += evalBokehOrbs(dir, time, 5);\n" +
+            "\n" +
+            "    } else if (mode == 7) {\n" +
+            "        // 7. BIOLUMINESCENT FOREST (Bosque Bioluminiscente)\n" +
+            "        vec3 cGround = vec3(0.03, 0.05, 0.12);\n" +
+            "        vec3 cLow = vec3(0.06, 0.10, 0.26);\n" +
+            "        vec3 cMid = vec3(0.12, 0.08, 0.30);\n" +
+            "        vec3 cTop = vec3(0.04, 0.02, 0.12);\n" +
+            "        col = mix(cGround, cLow, smoothstep(0.0, 0.18, h));\n" +
+            "        col = mix(col, cMid, smoothstep(0.15, 0.50, h));\n" +
+            "        col = mix(col, cTop, smoothstep(0.45, 0.92, h));\n" +
+            "        float starVis = smoothstep(0.10, 0.32, h);\n" +
+            "        if (starVis > 0.001) {\n" +
+            "            vec3 stars = evalStarLayer(dir, 60.0, time * 0.9, 0.78);\n" +
+            "            col += stars * starVis * 0.60;\n" +
+            "        }\n" +
+            "        col += evalBokehOrbs(dir, time, 7);\n" +
+            "\n" +
+            "    } else if (mode == 8) {\n" +
+            "        // 8. CRIMSON DUSK (Crepusculo Carmesi)\n" +
+            "        vec3 sunDir = normalize(vec3(0.55, 0.12, -0.82));\n" +
+            "        vec3 sunHoriz = normalize(vec3(sunDir.x, 0.0, sunDir.z));\n" +
+            "        float azSun = max(dir.x * sunHoriz.x + dir.z * sunHoriz.z, 0.0);\n" +
+            "        vec3 cGround = vec3(0.32, 0.15, 0.12) + vec3(0.20, 0.08, 0.04) * pow(azSun, 2.0);\n" +
+            "        vec3 cLow = vec3(0.88, 0.28, 0.22) + vec3(0.12, 0.06, 0.02) * pow(azSun, 2.0);\n" +
+            "        vec3 cMid = vec3(0.78, 0.20, 0.45);\n" +
+            "        vec3 cTop = vec3(0.24, 0.08, 0.32);\n" +
+            "        col = mix(cGround, cLow, smoothstep(0.0, 0.14, h));\n" +
+            "        col = mix(col, cMid, smoothstep(0.12, 0.42, h));\n" +
+            "        col = mix(col, cTop, smoothstep(0.38, 0.92, h));\n" +
+            "        float sunDot = max(dot(dir, sunDir), 0.0);\n" +
+            "        float aboveHoriz = smoothstep(0.01, 0.10, h);\n" +
+            "        col += vec3(1.00, 0.42, 0.18) * pow(sunDot, 5.0) * 0.45 * aboveHoriz;\n" +
+            "        col += vec3(1.00, 0.85, 0.50) * smoothstep(0.9950, 0.9990, sunDot) * 0.85 * aboveHoriz;\n" +
+            "        col += evalBokehOrbs(dir, time, 8);\n" +
+            "\n" +
+            "    } else if (mode == 11) {\n" +
+            "        // 11. DISTANT LIGHTNING (Tormenta Lejana - PRO)\n" +
+            "        vec3 cGround = vec3(0.06, 0.06, 0.10);\n" +
+            "        vec3 cLow = vec3(0.14, 0.13, 0.22);\n" +
+            "        vec3 cMid = vec3(0.16, 0.14, 0.26);\n" +
+            "        vec3 cTop = vec3(0.05, 0.04, 0.12);\n" +
+            "        col = mix(cGround, cLow, smoothstep(0.0, 0.15, h));\n" +
+            "        col = mix(col, cMid, smoothstep(0.12, 0.48, h));\n" +
+            "        col = mix(col, cTop, smoothstep(0.44, 0.92, h));\n" +
+            "        float cloudMask = smoothstep(0.08, 0.28, h) * (1.0 - smoothstep(0.65, 0.92, h));\n" +
+            "        if (cloudMask > 0.001) {\n" +
+            "            vec2 skyUv = dir.xz / (h + 0.30) + vec2(time * 0.006, time * 0.002);\n" +
+            "            float n = fbm2(skyUv * 1.6);\n" +
+            "            col = mix(col, vec3(0.24, 0.22, 0.35), n * cloudMask * 0.55);\n" +
+            "        }\n" +
+            "        col += evalLightningFlash(dir, time);\n" +
+            "\n" +
             "    } else {\n" +
             "        // 0. MEADOW BOKEH (Default: Jardin Macro Bokeh f/1.4)\n" +
             "        vec3 sunDir = normalize(vec3(0.54, 0.42, -0.73));\n" +
@@ -432,6 +524,34 @@ public class GlShaders {
             "        ambGround = vec3(0.25, 0.24, 0.28);\n" +
             "        ambSky = vec3(0.52, 0.49, 0.58);\n" +
             "        keyTint = vec3(1.00, 0.95, 0.98) * 0.70;\n" +
+            "    } else if (uDomeMode == 5) {\n" +
+            "        // Aurora Boreal\n" +
+            "        ambGround = vec3(0.08, 0.16, 0.16);\n" +
+            "        ambSky = vec3(0.20, 0.38, 0.44);\n" +
+            "        keyTint = vec3(0.65, 0.95, 0.90) * 0.62;\n" +
+            "        fillTint = vec3(0.50, 0.35, 0.75) * 0.30;\n" +
+            "        rimBoost = 0.38;\n" +
+            "    } else if (uDomeMode == 7) {\n" +
+            "        // Bioluminescent Forest\n" +
+            "        ambGround = vec3(0.06, 0.08, 0.18);\n" +
+            "        ambSky = vec3(0.22, 0.18, 0.42);\n" +
+            "        keyTint = vec3(0.55, 0.85, 1.00) * 0.55;\n" +
+            "        fillTint = vec3(0.85, 0.45, 0.85) * 0.32;\n" +
+            "        rimBoost = 0.40;\n" +
+            "    } else if (uDomeMode == 8) {\n" +
+            "        // Crimson Dusk\n" +
+            "        ambGround = vec3(0.28, 0.14, 0.12);\n" +
+            "        ambSky = vec3(0.60, 0.26, 0.36);\n" +
+            "        keyTint = vec3(1.12, 0.75, 0.50) * 0.76;\n" +
+            "        fillTint = vec3(0.80, 0.40, 0.65) * 0.28;\n" +
+            "        rimBoost = 0.32;\n" +
+            "    } else if (uDomeMode == 11) {\n" +
+            "        // Distant Lightning\n" +
+            "        ambGround = vec3(0.08, 0.08, 0.12);\n" +
+            "        ambSky = vec3(0.22, 0.22, 0.36);\n" +
+            "        keyTint = vec3(0.70, 0.82, 1.05) * 0.60;\n" +
+            "        fillTint = vec3(0.45, 0.38, 0.65) * 0.28;\n" +
+            "        rimBoost = 0.36;\n" +
             "    }\n" +
             "\n" +
             "    vec3 ambient = mix(ambGround, ambSky, hemiFactor);\n" +
@@ -499,6 +619,7 @@ public class GlShaders {
             "    lit = applyColorFilter(lit, uColorMode);\n" +
             "    gl_FragColor = vec4(clamp(lit + vec3(dither), 0.0, 1.0), alpha);\n" +
             "}\n";
+
 
     // 2. Atmospheric Studio Backdrop Gradient Shader
     public static final String BACKDROP_VERTEX_SHADER =

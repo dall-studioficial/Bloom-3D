@@ -556,6 +556,14 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
             clearR = 0.28f; clearG = 0.36f; clearB = 0.22f;
         } else if ("pastel_dream".equals(domePreset)) {
             clearR = 0.33f; clearG = 0.37f; clearB = 0.30f;
+        } else if ("aurora_boreal".equals(domePreset)) {
+            clearR = 0.04f; clearG = 0.09f; clearB = 0.08f;
+        } else if ("biolumi_forest".equals(domePreset)) {
+            clearR = 0.03f; clearG = 0.05f; clearB = 0.12f;
+        } else if ("crimson_dusk".equals(domePreset)) {
+            clearR = 0.32f; clearG = 0.15f; clearB = 0.12f;
+        } else if ("distant_lightning".equals(domePreset)) {
+            clearR = 0.06f; clearG = 0.06f; clearB = 0.10f;
         }
         GLES20.glClearColor(clearR, clearG, clearB, 1f);
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT | GLES20.GL_DEPTH_BUFFER_BIT);
@@ -566,6 +574,10 @@ public class SceneRenderer implements GLSurfaceView.Renderer {
         if ("starry_night".equals(preset)) return 2;
         if ("spring_sky".equals(preset)) return 3;
         if ("pastel_dream".equals(preset)) return 4;
+        if ("aurora_boreal".equals(preset)) return 5;
+        if ("biolumi_forest".equals(preset)) return 7;
+        if ("crimson_dusk".equals(preset)) return 8;
+        if ("distant_lightning".equals(preset)) return 11;
         return 0; // meadow_bokeh
     }
 

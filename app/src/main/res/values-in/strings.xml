@@ -76,6 +76,10 @@
     <string name="dome_starry_night">Malam Ajaib</string>
     <string name="dome_spring_sky">Pagi Cerah</string>
     <string name="dome_pastel_dream">Kabut Pastel</string>
+    <string name="dome_aurora_boreal">Aurora Borealis</string>
+    <string name="dome_biolumi_forest">Hutan Bioluminesensi</string>
+    <string name="dome_crimson_dusk">Senja Merah</string>
+    <string name="dome_distant_lightning">Petir Kejauhan</string>
 
     <!-- =================================================================== -->
     <!-- Flower Colors                                                       -->

@@ -76,6 +76,10 @@
     <string name="dome_starry_night">신비로운 밤</string>
     <string name="dome_spring_sky">맑은 아침</string>
     <string name="dome_pastel_dream">파스텔 안개</string>
+    <string name="dome_aurora_boreal">오로라 보레알리스</string>
+    <string name="dome_biolumi_forest">발광하는 숲</string>
+    <string name="dome_crimson_dusk">크림슨 노을</string>
+    <string name="dome_distant_lightning">아득한 번개</string>
 
     <!-- =================================================================== -->
     <!-- Flower Colors                                                       -->

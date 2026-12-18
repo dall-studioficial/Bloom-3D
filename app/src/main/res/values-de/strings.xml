@@ -76,6 +76,10 @@
     <string name="dome_starry_night">Magische Nacht</string>
     <string name="dome_spring_sky">Klarer Morgen</string>
     <string name="dome_pastel_dream">Pastellnebel</string>
+    <string name="dome_aurora_boreal">Nordlicht</string>
+    <string name="dome_biolumi_forest">Biolumineszierender Wald</string>
+    <string name="dome_crimson_dusk">Karmesinrote Dämmerung</string>
+    <string name="dome_distant_lightning">Entferntes Gewitter</string>
 
     <!-- =================================================================== -->
     <!-- Flower Colors                                                       -->

@@ -16,8 +16,8 @@ android {
         applicationId = "com.dallstudio.wallpapers3d"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.2"
+        versionCode = 13
+        versionName = "1.3"
     }
 
     val releaseStoreFile = providers.environmentVariable("BLOOM_RELEASE_STORE_FILE").orNull

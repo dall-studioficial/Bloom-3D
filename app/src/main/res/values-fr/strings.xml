@@ -76,6 +76,10 @@
     <string name="dome_starry_night">Nuit Magique</string>
     <string name="dome_spring_sky">Matin Clair</string>
     <string name="dome_pastel_dream">Brume Pastel</string>
+    <string name="dome_aurora_boreal">Aurore Boréale</string>
+    <string name="dome_biolumi_forest">Forêt Bioluminescente</string>
+    <string name="dome_crimson_dusk">Crépuscule Cramoisi</string>
+    <string name="dome_distant_lightning">Éclair Lointain</string>
 
     <!-- =================================================================== -->
     <!-- Flower Colors                                                       -->

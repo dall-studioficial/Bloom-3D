@@ -177,6 +177,26 @@ private val DomePresetOptions = listOf(
         id = "pastel_dream",
         labelRes = R.string.dome_pastel_dream,
         colors = listOf(Color(0xFFCE93D8), Color(0xFFF8BBD0))
+    ),
+    VisualChipOption(
+        id = "aurora_boreal",
+        labelRes = R.string.dome_aurora_boreal,
+        colors = listOf(Color(0xFF0D47A1), Color(0xFF00E676))
+    ),
+    VisualChipOption(
+        id = "biolumi_forest",
+        labelRes = R.string.dome_biolumi_forest,
+        colors = listOf(Color(0xFF1A237E), Color(0xFFE040FB))
+    ),
+    VisualChipOption(
+        id = "crimson_dusk",
+        labelRes = R.string.dome_crimson_dusk,
+        colors = listOf(Color(0xFF880E4F), Color(0xFFFF5252))
+    ),
+    VisualChipOption(
+        id = "distant_lightning",
+        labelRes = R.string.dome_distant_lightning,
+        colors = listOf(Color(0xFF311B92), Color(0xFF7C4DFF))
     )
 )
 

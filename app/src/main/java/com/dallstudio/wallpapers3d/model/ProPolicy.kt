@@ -20,7 +20,11 @@ object ProPolicy {
     val PRO_DOME_PRESETS = setOf(
         "starry_night",
         "golden_sunset",
-        "pastel_dream"
+        "pastel_dream",
+        "aurora_boreal",
+        "biolumi_forest",
+        "crimson_dusk",
+        "distant_lightning"
     )
 
     // Pro Flower Colors
